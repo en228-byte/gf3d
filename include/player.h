@@ -31,6 +31,9 @@ typedef struct {
 	Task			tasks[100];
 	Bool			rev;
 	Bool			speed;
+	Model			*altLeftBack;
+	Model			*altRightBack;
+	Model			*curModel;
 } PlayerEntityData;
 
 Entity* player_get_the();
@@ -44,6 +47,8 @@ int player_think(Entity *ent);
 int player_update(Entity *ent);
 
 int player_free(Entity *ent);
+
+int player_draw(Entity* self);
 
 void upgradeLibrary(Entity* self);
 

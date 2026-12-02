@@ -1,7 +1,7 @@
 {
     "model":
     {
-        "obj":"models/npc/testNPC.obj",
+        "obj":"models/player/animationTest/standing.obj",
         "texture":"models/primitives/flatwhite.png"
     }
 }

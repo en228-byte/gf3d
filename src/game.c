@@ -64,7 +64,8 @@ int main(int argc,char *argv[])
     gf2d_actor_init(1000);
     gf3d_vgraphics_init("config/setup.cfg");
     entity_init(10000);
-    
+    gfc_audio_init(10000, 1, 0);
+    gfc_sound_init_config("config/audio.cfg");
     //game init
     srand(SDL_GetTicks());
     slog_sync();

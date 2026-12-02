@@ -1,6 +1,7 @@
 #ifndef __LEVEL_H__
 #define __LEVEL_H__
 
+#include "SDL_mixer.h"
 #include "gfc_vector.h"
 #include "gfc_list.h"
 #include "gfc_text.h"

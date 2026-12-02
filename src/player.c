@@ -15,15 +15,19 @@ Entity* player_spawn(GFC_Vector3D position)
     data = gfc_allocate_array(sizeof(PlayerEntityData),1);
     if (!self) return NULL;
 
-    self->model = gf3d_model_load("models/dino/dino.model");
+    self->model = gf3d_model_load("models/player/player.model");
     self->update = player_update;
     self->think = player_think;
+    self->draw = player_draw;
     self->scaltion = gfc_vector3d(2.3, 2.3, 2.3);
     self->colorMod = GFC_COLOR_BLACK;
     self->free = player_free;
     self->position = position;
     self->bounds = gfc_box(self->position.x, self->position.y, self->position.z, 10, 10, 10);
     data->updradeLevel = 0;
+    data->altLeftBack = gf3d_model_load("models/player/animationTest/leftBack.obj");
+    data->altRightBack = gf3d_model_load("models/player/animationTest/rightBack.obj");
+    data->curModel = self->model;
     self->data = data;
 
     thePlayer = self;
@@ -57,7 +61,7 @@ int player_think(Entity *self)
     if (gfc_input_command_released("yes")) {
         data->rev = !data->rev;
     }
-    if (gfc_input_command_released("yes")) {
+    if (gfc_input_command_released("no")) {
         data->speed = !data->speed;
     }
 
@@ -131,6 +135,13 @@ int player_think(Entity *self)
             self->velocity.y = 0;
         }
     }
+    if (self->velocity.y != 0 || self->velocity.x != 0) {
+        if (data->curModel == self->model || data->curModel == data->altRightBack) {
+            data->curModel = data->altLeftBack;
+        } else {
+            data->curModel = data->altRightBack;
+        }
+    }
 
     slog_sync();
     return 1;
@@ -144,6 +155,21 @@ int player_update(Entity *self)
         gfc_vector3d_add(self->position, self->position, self->velocity);
     }
     return 1;
+}
+
+int player_draw(Entity *self)
+{
+    PlayerEntityData* data = (PlayerEntityData*)self->data;
+        if (!data->curModel) {
+            slog("model issue entity");
+            return;
+        }
+        if (!self->mat) {
+            slog("matrix issue entity");
+            return;
+        }
+        gfc_matrix4_from_vectors(self->mat, self->position, self->rotation, self->scaltion);
+        gf3d_model_queue_render(data->curModel, self->mat, self->colorMod);
 }
 
 int player_free(Entity* self)

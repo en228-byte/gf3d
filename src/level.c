@@ -66,13 +66,17 @@ Level* level_load(const char* filename) {
    
     level->bounds = gfc_box_from_config(sj_object_get_value(data, "bounds"));
 
-    str = sj_object_get_string(data, "string");
+    str = sj_object_get_string(data, "music");
+    slog("testing music");
     if (str) {
         level->backgroundMusic = gfc_sound_load_music(str);
-        if (level->backgroundMusic) gfc_line_cpy(level->musicFile, str);
-        Mix_PlayMusic(level->backgroundMusic, -1);
+        if (level->backgroundMusic) {
+            gfc_line_cpy(level->musicFile, str);
+            slog("working music");
+            Mix_PlayMusic(level->backgroundMusic, -1);
+        }
+
     }
-    
     level->json = json;
     theLevel = level;
     return theLevel;
