@@ -33,6 +33,8 @@ typedef struct {
 	Bool			speed;
 	Model			*altLeftBack;
 	Model			*altRightBack;
+	Model			*altLeftBent;
+	Model			*altRightBent;
 	Model			*curModel;
 } PlayerEntityData;
 

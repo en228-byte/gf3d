@@ -2,6 +2,7 @@
 #include "player.h"
 
 static Entity* thePlayer;
+int walkCount = 0;
 
 Entity* player_get_the() {
     return thePlayer;
@@ -15,7 +16,7 @@ Entity* player_spawn(GFC_Vector3D position)
     data = gfc_allocate_array(sizeof(PlayerEntityData),1);
     if (!self) return NULL;
 
-    self->model = gf3d_model_load("models/player/player.model");
+    self->model = gf3d_model_load("models/player/standing.model");
     self->update = player_update;
     self->think = player_think;
     self->draw = player_draw;
@@ -25,8 +26,10 @@ Entity* player_spawn(GFC_Vector3D position)
     self->position = position;
     self->bounds = gfc_box(self->position.x, self->position.y, self->position.z, 10, 10, 10);
     data->updradeLevel = 0;
-    data->altLeftBack = gf3d_model_load("models/player/animationTest/leftBack.obj");
-    data->altRightBack = gf3d_model_load("models/player/animationTest/rightBack.obj");
+    data->altLeftBack = gf3d_model_load("models/player/leftBack.model");
+    data->altLeftBent = gf3d_model_load("models/player/leftBent.model");
+    data->altRightBack = gf3d_model_load("models/player/rightBack.model");
+    data->altRightBent = gf3d_model_load("models/player/rightBent.model");
     data->curModel = self->model;
     self->data = data;
 
@@ -136,11 +139,31 @@ int player_think(Entity *self)
         }
     }
     if (self->velocity.y != 0 || self->velocity.x != 0) {
-        if (data->curModel == self->model || data->curModel == data->altRightBack) {
+        if (walkCount < 100) {
+            walkCount += 1;
+        }
+        else {
+            walkCount = 0;
+        }
+
+        if (walkCount < 25) {
             data->curModel = data->altLeftBack;
-        } else {
+        }
+        else if (walkCount < 50) {
+            data->curModel = data->altLeftBent;
+        }
+        else if (walkCount < 75) {
             data->curModel = data->altRightBack;
         }
+        else if (walkCount < 100) {
+            data->curModel = data->altRightBent;
+        }
+
+        slog("walk count %i", walkCount);
+    }
+    else {
+        data->curModel = player->model;
+        walkCount = 0;
     }
 
     slog_sync();
@@ -162,7 +185,7 @@ int player_draw(Entity *self)
     PlayerEntityData* data = (PlayerEntityData*)self->data;
         if (!data->curModel) {
             slog("model issue entity");
-            return;
+            data->curModel = player_get_the()->model;
         }
         if (!self->mat) {
             slog("matrix issue entity");

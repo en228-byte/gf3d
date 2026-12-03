@@ -1,0 +1,7 @@
+{
+    "model":
+    {
+        "obj":"models/player/animationTest/leftBent.obj",
+        "texture":"models/primitives/flatwhite.png"
+    }
+}
