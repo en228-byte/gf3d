@@ -74,7 +74,7 @@ int main(int argc,char *argv[])
     
     slog("test1");
     gf2d_mouse_load("actors/mouse.actor");
-    level = level_load("levels/testLevel.level");
+    //level = level_load("levels/testLevel.level");
     agumon = player_spawn(gfc_vector3d(0,-15,0));
    
 
