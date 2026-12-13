@@ -376,5 +376,8 @@
     <ClInclude Include="..\include\visitors.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="mainLoop.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

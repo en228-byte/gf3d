@@ -207,6 +207,7 @@
     <ClInclude Include="..\include\level.h" />
     <ClInclude Include="..\include\player.h" />
     <ClInclude Include="..\include\visitors.h" />
+    <ClInclude Include="mainLoop.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

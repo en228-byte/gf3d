@@ -40,4 +40,12 @@ void level_draw(Level* level);
 
 Uint8 level_bounds_check(Level* level, GFC_Box aabb);
 
+GFC_Box level_calculate_bounds(SJson* size);
+
+level_on_complete(Level* level);
+
+level_add_visitor(Level* level);
+
+Uint8 level_give_grade(Level* level, Entity* player);
+
 #endif

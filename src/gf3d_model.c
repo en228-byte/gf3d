@@ -326,7 +326,10 @@ ModelUBO gf3d_model_get_ubo(GFC_Matrix4 modelMat, GFC_Color color)
 }
 
 void gf3d_model_queue_render(Model* model, GFC_Matrix4 mat, GFC_Color color) {
-    if (!model) return;
+    if (!model) {
+        slog("cant queue model render");
+        return;
+    }
 
     ModelUBO ubo = gf3d_model_get_ubo(mat, color);
 

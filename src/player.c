@@ -20,7 +20,7 @@ Entity* player_spawn(GFC_Vector3D position)
     self->update = player_update;
     self->think = player_think;
     self->draw = player_draw;
-    self->scaltion = gfc_vector3d(2.3, 2.3, 2.3);
+    self->scaltion = gfc_vector3d(1,1,1);
     self->colorMod = GFC_COLOR_BLACK;
     self->free = player_free;
     self->position = position;
@@ -59,7 +59,6 @@ int player_think(Entity *self)
     if (gfc_input_command_released("panup")) {
         completeTask(self);
     }
-    if (gfc_input_command_released("build")) upgradeLibrary(self);
 
     if (gfc_input_command_released("yes")) {
         data->rev = !data->rev;
@@ -174,9 +173,9 @@ int player_update(Entity *self)
 {
     if (!self || !self->_inuse) return 0;
 
-    if (entity_move_check(self, self->velocity) != 0) {
+    //if (entity_move_check(self, self->velocity) != 0) {
         gfc_vector3d_add(self->position, self->position, self->velocity);
-    }
+   // }
     return 1;
 }
 
@@ -205,7 +204,7 @@ int player_free(Entity* self)
 
     return 1;
 }
-
+/*
 void upgradeLibrary(Entity* self) {
     PlayerEntityData* data = (PlayerEntityData*)self->data;
     if (!data) {
@@ -229,6 +228,7 @@ void upgradeLibrary(Entity* self) {
 
         data->updradeLevel += 1;
 }
+*/
 
 void addTask(Task* task) {
     Entity* player = player_get_the();

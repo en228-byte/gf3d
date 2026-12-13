@@ -24,6 +24,10 @@ Level* level_load(const char* filename) {
     SJson* data;
     const char* str;
     Level* level;
+    Uint8 i, row, col;
+    Uint8* size;
+    Entity* floor;
+    size = 0;
     if (!filename) {
         slog("cannot get level filename");
         return NULL;
@@ -42,29 +46,40 @@ Level* level_load(const char* filename) {
 
     level = level_new();
     if (!level) {
+        slog("level does not exist");
         return NULL;
     }
 
-    level->world = entity_new();
-    if (!level->world) {
-        slog("couldn't get entity world");
-        return;
-    }
-    level->world->model = gf3d_model_load("models/terrain/world.model");
-    if (!level->world->model) {
-        slog("world model issue");
-        return;
+    ////// start creating objects from JSON
+    //create floor based on size
+    sj_object_get_uint8(data,"size",&size);
+
+    if (!size) {
+        slog("size error");
     }
     else {
-        slog("world model success");
+        slog("size: %i", size);
     }
-    level->world->collider = true;
-    level->world->colorMod = GFC_COLOR_WHITE;
-    level->world->position = gfc_vector3d(0,0,0);
-    level->world->scaltion = gfc_vector3d(100, 100, 100);
+    for (i = 0; i < size; i++) {
+        slog("size is %i", size);
+        row = i / 3;
+        col = i % 3;
 
-   
-    level->bounds = gfc_box_from_config(sj_object_get_value(data, "bounds"));
+        floor = entity_new();
+        if (!floor) {
+            slog("something wrong here");
+            return NULL;
+        }
+        floor->model = gf3d_model_load("models/floor.model");
+        floor->colorMod = GFC_COLOR_BLACK;
+        if (!floor->model) slog("the model is a lie");
+        floor->scaltion = gfc_vector3d(1, 1, 1);
+        floor->rotation = gfc_vector3d(0, 0, 0);
+        floor->position.x = col * 10;
+        floor->position.y = row * 10;
+        floor->position.z = 0;
+    }
+
 
     str = sj_object_get_string(data, "music");
     slog("testing music");
@@ -84,8 +99,8 @@ Level* level_load(const char* filename) {
 
 void level_free(Level* level) {
     entity_free(level->world);
-    Mix_HaltMusic;
-    Mix_FreeMusic;
+    Mix_HaltMusic();
+    Mix_FreeMusic(level->backgroundMusic);
 
     sj_free(level->json);
     free(level);
@@ -131,4 +146,13 @@ Uint8 level_bounds_check(Level* level, GFC_Box aabb) {
     slog_sync();
 
     return 0;
+}
+
+GFC_Box level_calculate_bounds(SJson* size) {
+    int thisSize = size;
+    int x, y;
+
+    if (thisSize >= 3) {
+        //x = floorPanelSize times 3
+    }
 }

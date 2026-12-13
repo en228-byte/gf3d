@@ -52,8 +52,6 @@ int player_free(Entity *ent);
 
 int player_draw(Entity* self);
 
-void upgradeLibrary(Entity* self);
-
 void addTask(Task* task);
 
 void completeTask(Entity* self);

@@ -1,9 +1,32 @@
 {
     "level":{
         "music":"sounds/music/piano.mp3",
-        "bounds":{
-            "m":[-50,-50,-50],
-            "s":[100,100,100]
+        "size":"10",
+        "powerUps":{
+            "speedBoost":"1",
+            "totemOfUndying":"1",
+            "bionicArms":"1",
+            "pocketMint":"1",
+            "xrayGlasses":"1"
+        },
+        "obstacles":{
+            "waterPuddle":"1",
+            "slimePuddle":"1",
+            "cleaningCart":"1",
+            "sleepDeprived":"1",
+            "readTooLong":"1"
+        },
+        "npcs":{
+            "assistant":"1",
+            "visitor":"5",
+            "aggressor":"5"
+        },
+        "tasks":{
+            "reshelfBook":"5",
+            "collectFine":"5",
+            "buyNewBook":"5",
+            "checkOutBook":"5",
+            "findBook":"5"
         }
     }
 }

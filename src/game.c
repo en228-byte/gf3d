@@ -49,7 +49,7 @@ int main(int argc,char *argv[])
     Entity  *agumon;
     GFC_Matrix4 mat;
     GFC_Matrix4* view;
-    GFC_Vector3D offset = { 0,-50,0 };
+    GFC_Vector3D offset = { 0,-25,20 };
     slog_sync();
     //initializtion    
     parse_arguments(argc,argv);
@@ -74,8 +74,8 @@ int main(int argc,char *argv[])
     
     slog("test1");
     gf2d_mouse_load("actors/mouse.actor");
-    //level = level_load("levels/testLevel.level");
-    agumon = player_spawn(gfc_vector3d(0,-15,0));
+    level = level_load("levels/testLevel.level");
+    agumon = player_spawn(gfc_vector3d(0,0,0));
    
 
     view = gf3d_vgraphics_get_view_matrix();
@@ -90,7 +90,7 @@ int main(int argc,char *argv[])
         gf2d_mouse_update();
         gf2d_font_update();
         //camera updaes
-        gfc_matrix4_view(*view, offset, gfc_vector3d(0, 0, 0), gfc_vector3d(0, 0, 1));
+        gfc_matrix4_view(*view, offset, gfc_vector3d(0, 0, 0), gfc_vector3d(0, 0, 3));
         gf3d_vgraphics_render_start();
         //gf3d_model_queue_render(agumon, mat, GFC_COLOR_WHITE);
 

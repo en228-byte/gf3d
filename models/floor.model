@@ -1,0 +1,7 @@
+{
+    "model":
+    {
+        "obj":"models/objects/flatCube.obj",
+        "texture":"models/primitives/flatwhite.png"
+    }
+}

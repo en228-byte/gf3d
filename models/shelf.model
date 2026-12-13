@@ -1,7 +1,7 @@
 {
     "model":
     {
-        "obj":"models/primitives/cube.obj",
-        "texture":"models/shelf.png"
+        "obj":"models/objects/shelf.obj",
+        "texture":"models/primitives/flatwhite.png"
     }
 }
