@@ -90,7 +90,7 @@ int main(int argc,char *argv[])
         gf2d_mouse_update();
         gf2d_font_update();
         //camera updaes
-        gfc_matrix4_view(*view, offset, gfc_vector3d(0, 0, 0), gfc_vector3d(0, 0, 3));
+        gfc_matrix4_view(*view, gfc_vector3d_added(gfc_vector3d(agumon->position.x,agumon->position.y,0),gfc_vector3d(offset.x,offset.y,offset.z)), gfc_vector3d(agumon->position.x, agumon->position.y, 3), gfc_vector3d(0, 0, 3));
         gf3d_vgraphics_render_start();
         //gf3d_model_queue_render(agumon, mat, GFC_COLOR_WHITE);
 

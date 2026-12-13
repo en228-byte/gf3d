@@ -75,8 +75,8 @@ Level* level_load(const char* filename) {
         if (!floor->model) slog("the model is a lie");
         floor->scaltion = gfc_vector3d(1, 1, 1);
         floor->rotation = gfc_vector3d(0, 0, 0);
-        floor->position.x = col * 10;
-        floor->position.y = row * 10;
+        floor->position.x = col * 20;
+        floor->position.y = row * 20;
         floor->position.z = 0;
     }
 

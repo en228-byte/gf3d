@@ -25,6 +25,7 @@ Entity* player_spawn(GFC_Vector3D position)
     self->free = player_free;
     self->position = position;
     self->bounds = gfc_box(self->position.x, self->position.y, self->position.z, 10, 10, 10);
+    self->rotation = gfc_vector3d(0, 0, 1.5);
     data->updradeLevel = 0;
     data->altLeftBack = gf3d_model_load("models/player/leftBack.model");
     data->altLeftBent = gf3d_model_load("models/player/leftBent.model");
