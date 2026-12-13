@@ -8,6 +8,7 @@
 #include "gfc_primitives.h"
 #include "gfc_input.h"
 
+#include "gf2d_mouse.h"
 #include "gf3d_pipeline.h"
 
 #include "gf3d_model.h"

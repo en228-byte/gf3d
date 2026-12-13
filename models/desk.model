@@ -1,0 +1,7 @@
+{
+    "model":
+    {
+        "obj":"models/objects/desk.obj",
+        "texture":"images/desk.jpg"
+    }
+}

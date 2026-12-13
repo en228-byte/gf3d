@@ -1,7 +1,7 @@
 {
     "level":{
         "music":"sounds/music/piano.mp3",
-        "size":"1",
+        "size":"7",
         "powerUps":{
             "speedBoost":"1",
             "totemOfUndying":"1",

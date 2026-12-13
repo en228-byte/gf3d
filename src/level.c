@@ -27,6 +27,7 @@ Level* level_load(const char* filename) {
     Uint8 i, row, col;
     Uint8* size;
     Entity* floor;
+    Entity* desk;
     size = 0;
     if (!filename) {
         slog("cannot get level filename");
@@ -62,7 +63,7 @@ Level* level_load(const char* filename) {
     }
     for (i = 0; i < size; i++) {
         slog("size is %i", size);
-        row = i / 3;
+        row = i * 0.333;
         col = i % 3;
 
         floor = entity_new();
@@ -72,12 +73,28 @@ Level* level_load(const char* filename) {
         }
         floor->model = gf3d_model_load("models/floor.model");
         floor->colorMod = GFC_COLOR_BLACK;
-        if (!floor->model) slog("the model is a lie");
-        floor->scaltion = gfc_vector3d(1, 1, 1);
+        if (!floor->model) slog("the floor model is a lie");
+        floor->scaltion = gfc_vector3d(2, 2, 2);
         floor->rotation = gfc_vector3d(0, 0, 0);
-        floor->position.x = col * 20;
-        floor->position.y = row * 20;
+        floor->position.x = col * 40;
+        floor->position.y = row * 40;
         floor->position.z = 0;
+
+        //create the furniture
+        if (i == 0) {
+            desk = entity_new();
+            if (!desk) {
+                slog("could not create desk");
+                return NULL;
+            }
+            desk->model = gf3d_model_load("models/desk.model");
+            if (!desk->model) slog("the desk model is a lie");
+            desk->colorMod = GFC_COLOR_BLACK;
+            desk->scaltion = gfc_vector3d(3,3,3);
+            desk->rotation.z = -1.5;
+            desk->position = gfc_vector3d(floor->position.x + floor->position.x * 0.2, floor->position.y + floor->position.y * 0.66, 0);
+        }
+
     }
 
 

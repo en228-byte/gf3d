@@ -165,6 +165,10 @@ int player_think(Entity *self)
         data->curModel = player->model;
         walkCount = 0;
     }
+    //mouse to turn head
+    if (gf2d_mouse_moved()) {
+        player->rotation.z += gf2d_mouse_get_movement().x * 0.001 ;
+    }
 
     slog_sync();
     return 1;
