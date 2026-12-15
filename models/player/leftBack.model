@@ -1,7 +1,7 @@
 {
     "model":
     {
-        "obj":"models/player/animationTest/leftBack.obj",
+        "obj":"models/objects/4.obj",
         "texture":"models/primitives/flatwhite.png"
     }
 }

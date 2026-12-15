@@ -2,6 +2,6 @@
     "model":
     {
         "obj":"models/objects/shelf.obj",
-        "texture":"models/primitives/flatwhite.png"
+        "texture":"images/shelf.png"
     }
 }

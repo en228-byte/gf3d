@@ -162,6 +162,8 @@ void this_entity_draw(Entity* self)
 		}
 		gfc_matrix4_from_vectors(self->mat, self->position, self->rotation, self->scaltion);
 		gf3d_model_queue_render(self->model, self->mat, self->colorMod);
+
+	
 	}
 	//slog("we made it to the end of drawing");
 }

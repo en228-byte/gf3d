@@ -30,6 +30,8 @@ int visitor_think(Entity* ent);
 
 int visitor_update(Entity* ent);
 
+int visitor_draw(Entity* self);
+
 int visitor_free(Entity* ent);
 
 //visitor specific actions

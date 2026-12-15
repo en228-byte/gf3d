@@ -28,6 +28,7 @@ Level* level_load(const char* filename) {
     Uint8* size;
     Entity* floor;
     Entity* desk;
+    Entity* shelf;
     size = 0;
     if (!filename) {
         slog("cannot get level filename");
@@ -72,7 +73,7 @@ Level* level_load(const char* filename) {
             return NULL;
         }
         floor->model = gf3d_model_load("models/floor.model");
-        floor->colorMod = GFC_COLOR_BLACK;
+        floor->colorMod = GFC_COLOR_WHITE;
         if (!floor->model) slog("the floor model is a lie");
         floor->scaltion = gfc_vector3d(2, 2, 2);
         floor->rotation = gfc_vector3d(0, 0, 0);
@@ -89,10 +90,25 @@ Level* level_load(const char* filename) {
             }
             desk->model = gf3d_model_load("models/desk.model");
             if (!desk->model) slog("the desk model is a lie");
-            desk->colorMod = GFC_COLOR_BLACK;
+            desk->colorMod = GFC_COLOR_WHITE;
             desk->scaltion = gfc_vector3d(3,3,3);
             desk->rotation.z = -1.5;
             desk->position = gfc_vector3d(floor->position.x + floor->position.x * 0.2, floor->position.y + floor->position.y * 0.66, 0);
+        }
+        else {
+            for (int j = 1; j <= 4; j++) {
+                for (int k = 1; k <= 2; k++) {
+                    slog("new shelf");
+                    shelf = entity_new();
+                    shelf->model = gf3d_model_load("models/shelf.model");
+                    shelf->colorMod = GFC_COLOR_WHITE;
+                    shelf->scaltion = gfc_vector3d(3, 3, 3);
+                    shelf->rotation.z = 1.5;
+                    shelf->position.x = floor->position.x + j*5;
+                    shelf->position.y = floor->position.y + k*5;
+                    shelf->position.z = 0;
+                }
+            }
         }
 
     }

@@ -26,6 +26,8 @@ void main()
 {
     gl_Position = ubo.proj * ubo.view * ubo.model * vec4(inPosition, 1.0);
     outUV = inUV;
-    outNormal = vec4(inNormal,0);
+
+    mat3 normalMatrix = transpose(inverse(mat3(ubo.model)));
+    outNormal = vec4(normalize(normalMatrix * inNormal), 0.0);
     outColor = ubo.color;
 }

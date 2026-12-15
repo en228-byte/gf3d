@@ -8,6 +8,16 @@ Entity* player_get_the() {
     return thePlayer;
 }
 
+const float maxX = 1;
+const float minX = 1;
+
+const float maxY = 1.5;
+const float minY = 1.5;
+
+const float maxZ = 0.1;
+const float minZ = 7;
+
+
 Entity* player_spawn(GFC_Vector3D position)
 {
     PlayerEntityData* data;
@@ -21,10 +31,11 @@ Entity* player_spawn(GFC_Vector3D position)
     self->think = player_think;
     self->draw = player_draw;
     self->scaltion = gfc_vector3d(1,1,1);
-    self->colorMod = GFC_COLOR_BLACK;
+    self->colorMod = GFC_COLOR_BLUE;
     self->free = player_free;
     self->position = position;
-    self->bounds = gfc_box(self->position.x, self->position.y, self->position.z, 10, 10, 10);
+    self->bounds = gfc_box(self->position.x - minX, self->position.y - minY, self->position.z - minZ, maxX, maxY, maxZ);
+    self->box = gf3d_model_load("models/boundingBox.model");
     self->rotation = gfc_vector3d(0, 0, 1.5);
     data->updradeLevel = 0;
     data->altLeftBack = gf3d_model_load("models/player/leftBack.model");
@@ -53,7 +64,7 @@ int player_think(Entity *self)
     //cheats
     if (gfc_input_command_released("nextelement")) {
         Entity* testNPC;
-        testNPC = visitor_spawn(gfc_vector3d(self->position.x + 10, self->position.y + 10, -1));
+        testNPC = visitor_spawn(gfc_vector3d(self->position.x + 10, self->position.y + 10, 6));
 
         slog("we doin this");
     }
@@ -139,24 +150,24 @@ int player_think(Entity *self)
         }
     }
     if (self->velocity.y != 0 || self->velocity.x != 0) {
-        if (walkCount < 100) {
+        if (walkCount < 60) {
             walkCount += 1;
         }
         else {
             walkCount = 0;
         }
 
-        if (walkCount < 25) {
-            data->curModel = data->altLeftBack;
-        }
-        else if (walkCount < 50) {
+        if (walkCount < 15) {
             data->curModel = data->altLeftBent;
         }
-        else if (walkCount < 75) {
-            data->curModel = data->altRightBack;
+        else if (walkCount < 30) {
+            data->curModel = data->altLeftBack;
         }
-        else if (walkCount < 100) {
+        else if (walkCount < 45) {
             data->curModel = data->altRightBent;
+        }
+        else if (walkCount < 60) {
+            data->curModel = data->altRightBack;
         }
 
         slog("walk count %i", walkCount);
@@ -180,6 +191,14 @@ int player_update(Entity *self)
 
     //if (entity_move_check(self, self->velocity) != 0) {
         gfc_vector3d_add(self->position, self->position, self->velocity);
+        self->bounds = gfc_box(
+            self->position.x - minX,
+            self->position.y - minY,
+            self->position.z - minZ,
+            self->position.x + maxX,
+            self->position.y + maxY,
+            self->position.z + maxZ
+        );
    // }
     return 1;
 }
@@ -187,6 +206,11 @@ int player_update(Entity *self)
 int player_draw(Entity *self)
 {
     PlayerEntityData* data = (PlayerEntityData*)self->data;
+    GFC_Vector3D boxPosition;
+    GFC_Vector3D boxScale;
+    GFC_Vector3D boxRotation;
+    GFC_Matrix4 mat;
+
         if (!data->curModel) {
             slog("model issue entity");
             data->curModel = player_get_the()->model;
@@ -197,6 +221,15 @@ int player_draw(Entity *self)
         }
         gfc_matrix4_from_vectors(self->mat, self->position, self->rotation, self->scaltion);
         gf3d_model_queue_render(data->curModel, self->mat, self->colorMod);
+
+        boxPosition = gfc_vector3d( (self->bounds.x + self->bounds.w) / 2, (self->bounds.y + self->bounds.h) / 2, (self->bounds.z + self->bounds.d) / 2 );
+        boxScale = gfc_vector3d( self->bounds.w - self->bounds.x, self->bounds.h - self->bounds.y, self->bounds.d - self->bounds.z );
+        boxRotation = gfc_vector3d(self->rotation.x, self->rotation.y, self->rotation.z);
+        
+        gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
+        gf3d_model_queue_render(self->box, mat, gfc_color8(128,128,128,128));
+        slog("BoxX: %f, BoxY: %f, BoxZ: %f",boxScale.x, boxScale.y, boxScale.z);
+        return 1;
 }
 
 int player_free(Entity* self)

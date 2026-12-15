@@ -23,6 +23,7 @@ typedef struct Entity_S
 	GFC_Vector3D	rotation;
 	GFC_Vector3D	scaltion; //scale, but i think its funny that kehoe wanted them all to match
 	GFC_Vector3D	velocity;
+	Model			*box;
 	Bool			collider;
 
 	int (*think)(struct Entity_S* self);
