@@ -45,7 +45,8 @@ int main(int argc,char *argv[])
 {
     //local variables
     //Sprite *bg;
-    Level* level;
+    Bool inGame = false;
+    Level* curLevel;
     Entity  *agumon;
     GFC_Matrix4 mat;
     GFC_Matrix4* view;
@@ -74,7 +75,6 @@ int main(int argc,char *argv[])
     
     slog("test1");
     gf2d_mouse_load("actors/mouse.actor");
-    level = level_load("levels/testLevel.level");
     agumon = player_spawn(gfc_vector3d(0,0,10));
    
 
@@ -83,25 +83,43 @@ int main(int argc,char *argv[])
     // main game loop    
     while(!_done)
     {
-        entity_system_think();
-        entity_system_update();
-       // gfc_vector3d_rotate_about_z(&offset, 0.05);
+        gf3d_vgraphics_render_start();
         gfc_input_update();
         gf2d_mouse_update();
         gf2d_font_update();
-        //camera updaes
-        gfc_matrix4_view(*view, gfc_vector3d_added(gfc_vector3d(agumon->position.x,agumon->position.y,0),gfc_vector3d(offset.x,offset.y,offset.z)), gfc_vector3d(agumon->position.x, agumon->position.y, 3), gfc_vector3d(0, 0, 3));
-        
-        //3d draws
-        gf3d_vgraphics_render_start();
-        slog_sync();
-        entity_system_draw();
 
+
+
+        if (inGame){
+            entity_system_think();
+            entity_system_update();
+           // gfc_vector3d_rotate_about_z(&offset, 0.05);
+            //camera updaes
+            gfc_matrix4_view(*view, gfc_vector3d_added(gfc_vector3d(agumon->position.x,agumon->position.y,0),gfc_vector3d(offset.x,offset.y,offset.z)), gfc_vector3d(agumon->position.x, agumon->position.y, 3), gfc_vector3d(0, 0, 3));
+        
+            //3d draws
+            slog_sync();
+            entity_system_draw();
+        }
                 //2D draws
         //gf2d_sprite_draw_image(bg,gfc_vector2d(0,0));
         gf2d_font_draw_line_tag("ALT+F4 to exit",FT_H1,GFC_COLOR_WHITE, gfc_vector2d(10,10));
+        if (!inGame) {
+            gf2d_font_draw_line_tag("press A to start", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 500));
+            if (gfc_input_command_down("item_left")) {
+                inGame = true; // start condition
+                curLevel = level_load("levels/testLevel.level");
+            }
+        }
+        if (inGame) {
+            if (gfc_input_command_down("build")) {
+                inGame = false; // back to main menu condition
+                level_free(curLevel);
+            }
+        }
         gf2d_mouse_draw();
         gf3d_vgraphics_render_end();
+        //to start level
         if (gfc_input_command_down("exit"))_done = 1; // exit condition
         game_frame_delay();
     }    
