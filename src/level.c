@@ -108,8 +108,8 @@ Level* level_load(const char* filename) {
 
                     shelf->scaltion = gfc_vector3d(3, 3, 3);
                     shelf->rotation.z = 1.5;
-                    shelf->position.x = floor->position.x + j*5;
-                    shelf->position.y = floor->position.y + k*5;
+                    shelf->position.x = floor->position.x + (j* 10) - 25;
+                    shelf->position.y = floor->position.y + k*6.5;
                     shelf->position.z = 0;
 
                     level->levelObjects[counter] = shelf;
