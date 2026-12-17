@@ -24,7 +24,7 @@ Level* level_load(const char* filename) {
     SJson* data;
     const char* str;
     Level* level;
-    Uint8 i, row, col, counter;
+    Uint8 i, row, col, counter, floorLength, temp;
     Uint8* size;
     Entity* floor;
     Entity* desk;
@@ -76,11 +76,18 @@ Level* level_load(const char* filename) {
         floor->model = gf3d_model_load("models/floor.model");
         floor->colorMod = GFC_COLOR_WHITE;
         if (!floor->model) slog("the floor model is a lie");
-        floor->scaltion = gfc_vector3d(2, 2, 2);
+        floor->scaltion = gfc_vector3d(3, 3, 3);
         floor->rotation = gfc_vector3d(0, 0, 0);
-        floor->position.x = col * 40;
-        floor->position.y = row * 40;
+        floor->position.x = col * 60;
+        floor->position.y = row * 60;
         floor->position.z = 0;
+
+        if (i == 0) {
+            temp = floor->position.x;
+        }
+        else if (i == 1) {
+            floorLength = floor->position.x - temp;
+        }
 
         //create the furniture
         if (i == 0) {
@@ -94,7 +101,7 @@ Level* level_load(const char* filename) {
             desk->colorMod = GFC_COLOR_WHITE;
             desk->scaltion = gfc_vector3d(3,3,3);
             desk->rotation.z = -1.5;
-            desk->position = gfc_vector3d(floor->position.x + floor->position.x * 0.2, floor->position.y + floor->position.y * 0.66, 0);
+            desk->position = gfc_vector3d(floor->position.x + floorLength * 0.2, floor->position.y + floorLength * 0.66, 0);
             level->levelObjects[counter] = desk;
         }
         else {
@@ -106,10 +113,10 @@ Level* level_load(const char* filename) {
                     shelf->model = gf3d_model_load("models/shelf.model");
                     shelf->colorMod = GFC_COLOR_WHITE;
 
-                    shelf->scaltion = gfc_vector3d(3, 3, 3);
-                    shelf->rotation.z = 1.5;
-                    shelf->position.x = floor->position.x + (j* 10) - 25;
-                    shelf->position.y = floor->position.y + k*6.5;
+                    shelf->scaltion = gfc_vector3d(4, 4, 4);
+                    //shelf->rotation.z = 1.5;
+                    shelf->position.x = (floor->position.x + (floorLength * (0.2 * j)) - (floorLength * 0.5));
+                    shelf->position.y = floor->position.y + (floorLength * (0.33 * k) - (floorLength * 0.5));
                     shelf->position.z = 0;
 
                     level->levelObjects[counter] = shelf;
