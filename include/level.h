@@ -14,12 +14,14 @@
 #include "gf3d_mesh.h"
 #include "entity.h"
 #include "gfc_audio.h"
+#include "player.h"
 
 typedef struct
 {
     //Model          *terrain;
     //Model          *skybox;
     Entity         *world;
+    Entity         *levelObjects[100];
     GFC_Box         bounds; //dont let anything leave
     GFC_TextLine    skyFile;
     GFC_TextLine    terrainFile;

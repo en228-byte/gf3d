@@ -57,4 +57,6 @@ void addTask(Task* task);
 
 void completeTask(Entity* self);
 
+void player_reset(Entity* self);
+
 #endif

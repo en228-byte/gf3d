@@ -24,11 +24,12 @@ Level* level_load(const char* filename) {
     SJson* data;
     const char* str;
     Level* level;
-    Uint8 i, row, col;
+    Uint8 i, row, col, counter;
     Uint8* size;
     Entity* floor;
     Entity* desk;
     Entity* shelf;
+
     size = 0;
     if (!filename) {
         slog("cannot get level filename");
@@ -94,19 +95,26 @@ Level* level_load(const char* filename) {
             desk->scaltion = gfc_vector3d(3,3,3);
             desk->rotation.z = -1.5;
             desk->position = gfc_vector3d(floor->position.x + floor->position.x * 0.2, floor->position.y + floor->position.y * 0.66, 0);
+            level->levelObjects[counter] = desk;
         }
         else {
             for (int j = 1; j <= 4; j++) {
                 for (int k = 1; k <= 2; k++) {
                     slog("new shelf");
+
                     shelf = entity_new();
                     shelf->model = gf3d_model_load("models/shelf.model");
                     shelf->colorMod = GFC_COLOR_WHITE;
+
                     shelf->scaltion = gfc_vector3d(3, 3, 3);
                     shelf->rotation.z = 1.5;
                     shelf->position.x = floor->position.x + j*5;
                     shelf->position.y = floor->position.y + k*5;
                     shelf->position.z = 0;
+
+                    level->levelObjects[counter] = shelf;
+
+                    counter++;
                 }
             }
         }
@@ -131,9 +139,23 @@ Level* level_load(const char* filename) {
 }
 
 void level_free(Level* level) {
+    int i,max;
+
+    max = sizeof(level->levelObjects) / sizeof(level->levelObjects[0]);
+
     entity_free(level->world);
     Mix_HaltMusic();
     Mix_FreeMusic(level->backgroundMusic);
+    player_reset(player_get_the());
+    for (i = 0; i < max; i++)
+    {
+        if (level->levelObjects[i])
+        {
+    /*
+    */
+            entity_free(level->levelObjects[i]);
+        }
+    }
 
     sj_free(level->json);
     free(level);
