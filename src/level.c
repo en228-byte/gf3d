@@ -25,12 +25,15 @@ Level* level_load(const char* filename) {
     int i, row, col, counter, floorLength, temp, size;
     GFC_Vector3D objectPosition;
     int boostInt, totemInt, armInt, mintInt, glassesInt;
-    int water, slime, cart, sleep, read;
+    int waterInt, slimeInt, cartInt;
     Entity* speedBoost;
     Entity* totemOfUndying;
     Entity* xrayGlasses;
     Entity* bionicArms;
     Entity* pocketMints;
+    Entity* waterPuddle;
+    Entity* slimePuddle;
+    Entity* cleaningCart;
 
     size = 0;
     counter = 0;
@@ -133,6 +136,7 @@ Level* level_load(const char* filename) {
                     shelf = entity_new();
                     shelf->model = gf3d_model_load("models/shelf.model");
                     shelf->type = "furniture";
+                    if (!shelf->model) slog("the shelf model is a lie");
                     shelf->colorMod = GFC_COLOR_WHITE;
                     
                     shelf->scaltion = gfc_vector3d(4, 4, 4);
@@ -154,7 +158,7 @@ Level* level_load(const char* filename) {
     //create objects
     //powerups
     boostInt = totemInt = armInt = mintInt = glassesInt = 0;
-    water = slime = cart = sleep = read = 0;
+    waterInt = slimeInt = cartInt = 0;
     
         //if (!boosts || !totems || !arms || !mints || !glasses || !water || !slime || !cart || !sleep || !read) return;
         objectType = sj_object_get_value(data, "powerups");
@@ -169,7 +173,7 @@ Level* level_load(const char* filename) {
             //set object position math
         int totalObjects = (8 * (size - 1)) + size + boostInt + armInt + totemInt + mintInt + glassesInt;
         int whichShelf;
-        objectPosition = gfc_vector3d(0, 0, 7);
+        objectPosition = gfc_vector3d(0, 0, 5);
 
         //speedBoost
         for (int l = 0; l < boostInt; l++) {
@@ -184,6 +188,8 @@ Level* level_load(const char* filename) {
             speedBoost = entity_new();
             speedBoost->type = "boost";
             speedBoost->model = gf3d_model_load("models/speedBoost.model");
+            if (!speedBoost->model) slog("the boost model is a lie");
+
             speedBoost->colorMod = GFC_COLOR_WHITE;
             speedBoost->scaltion = gfc_vector3d(1,1,1);
             speedBoost->rotation = gfc_vector3d(0, 0, 0);
@@ -206,6 +212,8 @@ Level* level_load(const char* filename) {
             bionicArms = entity_new();
             bionicArms->type = "arms";
             bionicArms->model = gf3d_model_load("models/bionicArms.model");
+            if (!bionicArms->model) slog("the arms model is a lie");
+
             bionicArms->colorMod = GFC_COLOR_WHITE;
             bionicArms->scaltion = gfc_vector3d(1,1,1);
             bionicArms->rotation = gfc_vector3d(0, 0, 0);
@@ -228,6 +236,8 @@ Level* level_load(const char* filename) {
             totemOfUndying = entity_new();
             totemOfUndying->type = "totem";
             totemOfUndying->model = gf3d_model_load("models/totemOfUndying.model");
+            if (!totemOfUndying->model) slog("the totem model is a lie");
+
             totemOfUndying->colorMod = GFC_COLOR_WHITE;
             totemOfUndying->scaltion = gfc_vector3d(1,1,1);
             totemOfUndying->rotation = gfc_vector3d(0, 0, 0);
@@ -250,6 +260,8 @@ Level* level_load(const char* filename) {
             pocketMints = entity_new();
             pocketMints->type = "mints";
             pocketMints->model = gf3d_model_load("models/pocketMints.model");
+            if (!pocketMints->model) slog("the mint model is a lie");
+
             pocketMints->colorMod = GFC_COLOR_WHITE;
             pocketMints->scaltion = gfc_vector3d(1,1,1);
             pocketMints->rotation = gfc_vector3d(0, 0, 0);
@@ -272,6 +284,8 @@ Level* level_load(const char* filename) {
             xrayGlasses = entity_new();
             xrayGlasses->type = "glasses";
             xrayGlasses->model = gf3d_model_load("models/xrayGlasses.model");
+            if (!xrayGlasses->model) slog("the glasses model is a lie");
+
             xrayGlasses->colorMod = GFC_COLOR_WHITE;
             xrayGlasses->scaltion = gfc_vector3d(1,1,1);
             xrayGlasses->rotation = gfc_vector3d(0, 0, 0);
@@ -282,6 +296,85 @@ Level* level_load(const char* filename) {
             counter++;
         }
 
+        //obstacles
+        //waterPuddle
+        for (int l = 0; l < waterInt; l++) {
+            whichShelf = ((counter * 3) + (waterInt * 7) + (totalObjects * 8)) % (8 * (size - 1));
+            for (int n = 0; n < max; n++) {
+                if (level->levelObjects[whichShelf]) {
+                    objectPosition.x = level->levelObjects[whichShelf]->position.x + 2;
+                    objectPosition.y = level->levelObjects[whichShelf]->position.y;
+                }
+            }
+
+            waterPuddle = entity_new();
+            waterPuddle->type = "water";
+            waterPuddle->model = gf3d_model_load("models/puddle.model");
+            if (!waterPuddle->model) slog("the water model is a lie");
+
+            waterPuddle->colorMod = GFC_COLOR_BLUE;
+            waterPuddle->scaltion = gfc_vector3d(0.3,0.3,0.3);
+            waterPuddle->rotation = gfc_vector3d(0, 0, 0);
+            waterPuddle->position.x = objectPosition.x;
+            waterPuddle->position.y = objectPosition.y + 5;
+            waterPuddle->position.z = 1;
+            waterPuddle->bounds = gfc_box(waterPuddle->position.x - 5, waterPuddle->position.y - 5, waterPuddle->position.z - 0.05, waterPuddle->position.x +5, waterPuddle->position.y + 5, waterPuddle->position.z);
+            waterPuddle->box = gf3d_model_load("models/boundingBox.model");
+
+            counter++;
+        }
+        //slimePuddle
+        for (int l = 0; l < slimeInt; l++) {
+            whichShelf = ((counter * 3) + (slimeInt * 7) + (totalObjects * 8)) % (8 * (size - 1));
+            for (int n = 0; n < max; n++) {
+                if (level->levelObjects[whichShelf]) {
+                    objectPosition.x = level->levelObjects[whichShelf]->position.x + 2;
+                    objectPosition.y = level->levelObjects[whichShelf]->position.y;
+                }
+            }
+
+            slimePuddle = entity_new();
+            slimePuddle->type = "slime";
+            slimePuddle->model = gf3d_model_load("models/puddle.model");
+            if (!slimePuddle->model) slog("the slime model is a lie");
+
+            slimePuddle->colorMod = GFC_COLOR_GREEN;
+            slimePuddle->scaltion = gfc_vector3d(1,1,1);
+            slimePuddle->rotation = gfc_vector3d(0, 0, 0);
+            slimePuddle->position.x = objectPosition.x;
+            slimePuddle->position.y = objectPosition.y + 5;
+            slimePuddle->position.z = 1;
+            slimePuddle->bounds = gfc_box(slimePuddle->position.x - 5, slimePuddle->position.y - 5, slimePuddle->position.z - 0.05, slimePuddle->position.x + 5, slimePuddle->position.y + 5, slimePuddle->position.z);
+            slimePuddle->box = gf3d_model_load("models/boundingBox.model");
+
+            counter++;
+        }
+        //cleaningCart
+        for (int l = 0; l < cartInt; l++) {
+            whichShelf = ((counter * 3) + (cartInt * 7) + (totalObjects * 8)) % (8 * (size - 1));
+            for (int n = 0; n < max; n++) {
+                if (level->levelObjects[whichShelf]) {
+                    objectPosition.x = level->levelObjects[whichShelf]->position.x + 2;
+                    objectPosition.y = level->levelObjects[whichShelf]->position.y;
+                }
+            }
+
+            cleaningCart = entity_new();
+            cleaningCart->type = "cart";
+            cleaningCart->model = gf3d_model_load("models/cleaningCart.model");
+            if (!cleaningCart->model) slog("the cart model is a lie");
+
+            cleaningCart->colorMod = GFC_COLOR_YELLOW;
+            cleaningCart->scaltion = gfc_vector3d(1, 1, 1);
+            cleaningCart->rotation = gfc_vector3d(0, 0, 0);
+            cleaningCart->position.x = objectPosition.x;
+            cleaningCart->position.y = objectPosition.y + 5;
+            cleaningCart->position.z = 1;
+            cleaningCart->bounds = gfc_box(cleaningCart->position.x - 5, cleaningCart->position.y - 5, cleaningCart->position.z - 0.05, cleaningCart->position.x + 5, cleaningCart->position.y + 5, cleaningCart->position.z);
+            cleaningCart->box = gf3d_model_load("models/boundingBox.model");
+
+            counter++;
+        }
 
 
     str = sj_object_get_string(data, "music");

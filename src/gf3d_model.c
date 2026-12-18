@@ -107,13 +107,13 @@ void gf3d_model_manager_init(Uint32 model_max){
     slog("size: %p", sizeof(ModelUBO));
     slog_sync();
 
-    SJson* test = sj_load("config/model_pipeline.cfg");
+    SJson* test = sj_load("config/custom_pipeline.cfg");
 
     if (!test) {
-        slog("FAILED to load config/model_pipeline.cfg");
+        slog("FAILED to load config/custom_pipeline.cfg");
     }
     else {
-        slog("Successfully loaded model pipeline config");
+        slog("Successfully loaded custom pipeline config");
         sj_free(test);
     }
 
@@ -121,7 +121,7 @@ void gf3d_model_manager_init(Uint32 model_max){
 
     gf3d_model.pipe = gf3d_pipeline_create_from_config(
         gf3d_model.device,
-        "config/model_pipeline.cfg",
+        "config/custom_pipeline.cfg",
         extent,
         model_max,
         binding,

@@ -105,10 +105,6 @@ void entity_system_think()
 //queue renders on all active entities
 void entity_system_draw()
 {
-	GFC_Vector3D boxPosition;
-	GFC_Vector3D boxScale;
-	GFC_Vector3D boxRotation;
-	GFC_Matrix4 mat;
 	if (!entity_manager.maxEnts) return;
 	int i;
 	for (i = 0; i < entity_manager.maxEnts; i++)
@@ -116,13 +112,7 @@ void entity_system_draw()
 		if (entity_manager.entityList[i]._inuse) {
 		this_entity_draw(&entity_manager.entityList[i]);
 		}
-		if (!entity_manager.entityList[i].box) continue;
-		boxPosition = gfc_vector3d((entity_manager.entityList[i].bounds.x + entity_manager.entityList[i].bounds.w) / 2, (entity_manager.entityList[i].bounds.y + entity_manager.entityList[i].bounds.h) / 2, (entity_manager.entityList[i].bounds.z + entity_manager.entityList[i].bounds.d) / 2);
-		boxScale = gfc_vector3d(entity_manager.entityList[i].bounds.w - entity_manager.entityList[i].bounds.x, entity_manager.entityList[i].bounds.h - entity_manager.entityList[i].bounds.y, entity_manager.entityList[i].bounds.d - entity_manager.entityList[i].bounds.z);
-		boxRotation = gfc_vector3d(entity_manager.entityList[i].rotation.x, entity_manager.entityList[i].rotation.y, entity_manager.entityList[i].rotation.z);
-
-		gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
-		gf3d_model_queue_render(entity_manager.entityList[i].box, mat, gfc_color8(128, 128, 128, 128));
+		
 	}
 }
 
@@ -154,6 +144,10 @@ void this_entity_think(Entity* self)
 
 void this_entity_draw(Entity* self)
 {
+	GFC_Vector3D boxPosition;
+	GFC_Vector3D boxScale;
+	GFC_Vector3D boxRotation;
+	GFC_Matrix4 mat;
 	if (!self) return;
 	if (!self->_inuse) return;
 
@@ -174,7 +168,13 @@ void this_entity_draw(Entity* self)
 		gfc_matrix4_from_vectors(self->mat, self->position, self->rotation, self->scaltion);
 		gf3d_model_queue_render(self->model, self->mat, self->colorMod);
 
-	
+		if (!self->box) return;
+		boxPosition = gfc_vector3d((self->bounds.x + self->bounds.w) / 2.0f, (self->bounds.y + self->bounds.h) / 2.0f, (self->bounds.z + self->bounds.d) / 2.0f);
+		boxScale = gfc_vector3d(self->bounds.w - self->bounds.x, self->bounds.h - self->bounds.y, self->bounds.d - self->bounds.z);
+		boxRotation = gfc_vector3d(self->rotation.x, self->rotation.y, self->rotation.z);
+
+		gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
+		gf3d_model_queue_render(self->box, mat, gfc_color8(128, 128, 128, 128));
 	}
 	//slog("we made it to the end of drawing");
 }
