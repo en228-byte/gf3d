@@ -19,18 +19,22 @@ Level* level_new(){
 }
 
 Level* level_load(const char* filename) {
-    
-    SJson* json;
-    SJson* data;
+    SJson* json, *objectType, *data;
     const char* str;
     Level* level;
-    Uint8 i, row, col, counter, floorLength, temp;
-    Uint8* size;
-    Entity* floor;
-    Entity* desk;
-    Entity* shelf;
+    int i, row, col, counter, floorLength, temp, size;
+    GFC_Vector3D objectPosition;
+    int boosts, totems, arms, mints, glasses;
+    int water, slime, cart, sleep, read;
+    Entity* speedBoost;
 
     size = 0;
+    counter = 0;
+    floorLength = 0;
+    temp = 0;
+    row = 0;
+    col = 0;
+
     if (!filename) {
         slog("cannot get level filename");
         return NULL;
@@ -55,7 +59,8 @@ Level* level_load(const char* filename) {
 
     ////// start creating objects from JSON
     //create floor based on size
-    sj_object_get_uint8(data,"size",&size);
+    int max = sizeof(level->levelObjects) / sizeof(level->levelObjects[0]);
+    sj_object_get_int(data,"size",&size);
 
     if (!size) {
         slog("size error");
@@ -64,6 +69,7 @@ Level* level_load(const char* filename) {
         slog("size: %i", size);
     }
     for (i = 0; i < size; i++) {
+    Entity* floor, *desk, *shelf;
         slog("size is %i", size);
         row = i * 0.333;
         col = i % 3;
@@ -81,6 +87,7 @@ Level* level_load(const char* filename) {
         floor->position.x = col * 60;
         floor->position.y = row * 60;
         floor->position.z = 0;
+        slog("got ur floor");
 
         if (i == 0) {
             temp = floor->position.x;
@@ -89,7 +96,7 @@ Level* level_load(const char* filename) {
             floorLength = floor->position.x - temp;
         }
 
-        //create the furniture
+    //create the furniture
         if (i == 0) {
             desk = entity_new();
             if (!desk) {
@@ -100,9 +107,11 @@ Level* level_load(const char* filename) {
             if (!desk->model) slog("the desk model is a lie");
             desk->colorMod = GFC_COLOR_WHITE;
             desk->scaltion = gfc_vector3d(3,3,3);
-            desk->rotation.z = -1.5;
+            desk->rotation.z = -1.57;
             desk->position = gfc_vector3d(floor->position.x + floorLength * 0.2, floor->position.y + floorLength * 0.66, 0);
             level->levelObjects[counter] = desk;
+            counter++;
+            slog("got your desk");
         }
         else {
             for (int j = 1; j <= 4; j++) {
@@ -112,21 +121,67 @@ Level* level_load(const char* filename) {
                     shelf = entity_new();
                     shelf->model = gf3d_model_load("models/shelf.model");
                     shelf->colorMod = GFC_COLOR_WHITE;
+                    
+                    slog("made it here");
 
                     shelf->scaltion = gfc_vector3d(4, 4, 4);
-                    //shelf->rotation.z = 1.5;
+                    shelf->rotation.z = 1.57;
                     shelf->position.x = (floor->position.x + (floorLength * (0.2 * j)) - (floorLength * 0.5));
                     shelf->position.y = floor->position.y + (floorLength * (0.33 * k) - (floorLength * 0.5));
                     shelf->position.z = 0;
 
+                    slog("made it farther");
+
                     level->levelObjects[counter] = shelf;
 
+                    slog("made it super far");
                     counter++;
+                    slog("made it to the end");
                 }
             }
         }
 
     }
+    //create objects
+    //powerups
+    boosts = totems = arms = mints = glasses = 0;
+    water = slime = cart = sleep = read = 0;
+    
+        //if (!boosts || !totems || !arms || !mints || !glasses || !water || !slime || !cart || !sleep || !read) return;
+        //speedBoost
+        objectType = sj_object_get_value(data, "powerups");
+        if (!objectType) return;
+
+        sj_object_get_int(objectType,"speedBoost",&boosts);
+        sj_object_get_int(objectType,"bionicArms",&arms);
+        sj_object_get_int(objectType,"totemOfUndying",&totems);
+        sj_object_get_int(objectType,"pocketMint",&mints);
+        sj_object_get_int(objectType,"xrayGlasses",&glasses);
+
+            //set object position math
+        int totalObjects = (8 * (size - 1)) + size + boosts + arms + totems + mints + glasses;
+        int whichShelf;
+        objectPosition = gfc_vector3d(0, 0, 7);
+
+        for (int l = 0; l < boosts; l++) {
+            whichShelf = ((counter * 3) + (boosts * 7) + (totalObjects * 8)) % (8 * (size - 1));
+            for (int n = 0; n < max; n++) {
+                if (level->levelObjects[whichShelf]) {
+                    objectPosition.x = level->levelObjects[whichShelf]->position.x + 2;
+                    objectPosition.y = level->levelObjects[whichShelf]->position.y;
+                }
+            }
+
+            speedBoost = entity_new();
+            speedBoost->model = gf3d_model_load("models/speedBoost.model");
+            speedBoost->colorMod = GFC_COLOR_WHITE;
+            speedBoost->scaltion = gfc_vector3d(1, 1, 1);
+            speedBoost->rotation = gfc_vector3d(0, 0, 0);
+            speedBoost->position = objectPosition;
+
+            counter++;
+        }
+
 
 
     str = sj_object_get_string(data, "music");

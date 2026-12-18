@@ -298,5 +298,5 @@ void completeTask(int id) {
 
 void player_reset(Entity* self)
 {
-    self->position = gfc_vector3d(0, 0, 10);
+    self->position = gfc_vector3d(0, -5, 10);
 }

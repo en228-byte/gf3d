@@ -1,0 +1,7 @@
+{
+    "model":
+    {
+        "obj":"models/primitives/sphere.obj",
+        "texture":"images/bionicarms.jpg"
+    }
+}

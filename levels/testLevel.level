@@ -1,8 +1,8 @@
 {
     "level":{
         "music":"sounds/music/piano.mp3",
-        "size":"2",
-        "powerUps":{
+        "size":"3",
+        "powerups":{
             "speedBoost":"1",
             "totemOfUndying":"1",
             "bionicArms":"1",
