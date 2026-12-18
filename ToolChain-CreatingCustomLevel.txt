@@ -1,0 +1,28 @@
+Creating Custom Levels
+
+Simplified Steps:
+1. Create a JSON document describing the different amounts of each element within the level.
+2. Put this file in the levels folder with a .level file type
+3. Paste the name of the level created into game.c line 111, right after "levels/"
+4. Build the project, run the executable, and enjoy.
+
+Step 1: The JSON
+The JSON file must include all the powerups, obstacles, npcs, and tasks. Adjusting the number paired with each name will change how many times that element appears in the custom level.
+There is already a testLevel.level with all of the required elements. For ease, it is possible to copy testLevel.level and change just the numbers within the quotation marks.
+Changing the size of the level will determined how big the library is and how many bookshelves there are. IMPORTANT: The size must be at least 2 so that there is one area for the librarian's desk and at least one shelving section.
+
+Step 2: The Location
+For ease, all level files must be in the levels folder and end with .level when created. This way, the title can easily be copy pasted into the name section of line 111 in game.c
+It is possible to paste a path to a different location or with a different naming convention but this is not advised.
+
+Step 3: The Source Code
+Navigate to the gf3d folder, into the src folder, and open the file game.c. On line 111 it says  curLevel = level_load("levels/testLevel.level"). To implement the custom level, swap out "testLevel.level" for the appropriate name such as "example.level"
+
+Step 4: Compile
+
+Extra Note:
+It is also possible to change the background music of the level that is slightly more involved than changing the other elements. First, have an MP3 file to select. Then, copy the file in the /gf3d/sounds/music. Then, copy the name, including the .mp3 into the JSON file where it currently says piano.mp3
+
+-Don't forget to save the JSON file after any changes
+-It is only necessary to build the project if you have made a change to game.c
+-Keep the numbers above 0. There is currently no hard coded upper limit but the objects may start to overlap in spaces or cause strain to the system.
