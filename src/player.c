@@ -222,13 +222,12 @@ int player_draw(Entity *self)
         gfc_matrix4_from_vectors(self->mat, self->position, self->rotation, self->scaltion);
         gf3d_model_queue_render(data->curModel, self->mat, self->colorMod);
 
-        boxPosition = gfc_vector3d( (self->bounds.x + self->bounds.w) / 2, (self->bounds.y + self->bounds.h) / 2, (self->bounds.z + self->bounds.d) / 2 );
-        boxScale = gfc_vector3d( self->bounds.w - self->bounds.x, self->bounds.h - self->bounds.y, self->bounds.d - self->bounds.z );
+        boxPosition = gfc_vector3d((self->bounds.x + self->bounds.w) / 2.0f, (self->bounds.y + self->bounds.h) / 2.0f, (self->bounds.z + self->bounds.d) / 2.0f);
+        boxScale = gfc_vector3d(self->bounds.w - self->bounds.x, self->bounds.h - self->bounds.y, self->bounds.d - self->bounds.z);
         boxRotation = gfc_vector3d(self->rotation.x, self->rotation.y, self->rotation.z);
-        
+
         gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
-        gf3d_model_queue_render(self->box, mat, gfc_color8(128,128,128,128));
-        slog("BoxX: %f, BoxY: %f, BoxZ: %f",boxScale.x, boxScale.y, boxScale.z);
+        gf3d_model_queue_render(self->box, mat, gfc_color8(128, 128, 128, 128));
         return 1;
 }
 

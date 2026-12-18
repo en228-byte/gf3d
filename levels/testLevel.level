@@ -3,11 +3,11 @@
         "music":"sounds/music/piano.mp3",
         "size":"3",
         "powerups":{
-            "speedBoost":"1",
+            "speedBoost":"3",
             "totemOfUndying":"1",
-            "bionicArms":"1",
-            "pocketMint":"1",
-            "xrayGlasses":"1"
+            "bionicArms":"2",
+            "pocketMint":"4",
+            "xrayGlasses":"5"
         },
         "obstacles":{
             "waterPuddle":"1",

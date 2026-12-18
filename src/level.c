@@ -24,9 +24,13 @@ Level* level_load(const char* filename) {
     Level* level;
     int i, row, col, counter, floorLength, temp, size;
     GFC_Vector3D objectPosition;
-    int boosts, totems, arms, mints, glasses;
+    int boostInt, totemInt, armInt, mintInt, glassesInt;
     int water, slime, cart, sleep, read;
     Entity* speedBoost;
+    Entity* totemOfUndying;
+    Entity* xrayGlasses;
+    Entity* bionicArms;
+    Entity* pocketMints;
 
     size = 0;
     counter = 0;
@@ -80,6 +84,7 @@ Level* level_load(const char* filename) {
             return NULL;
         }
         floor->model = gf3d_model_load("models/floor.model");
+        floor->type = "world";
         floor->colorMod = GFC_COLOR_WHITE;
         if (!floor->model) slog("the floor model is a lie");
         floor->scaltion = gfc_vector3d(3, 3, 3);
@@ -87,7 +92,8 @@ Level* level_load(const char* filename) {
         floor->position.x = col * 60;
         floor->position.y = row * 60;
         floor->position.z = 0;
-        slog("got ur floor");
+        floor->bounds = gfc_box(floor->position.x - 15, floor->position.y -15, floor->position.z- 0.15, floor->position.x + 15, floor->position.y + 15, floor->position.z + 0.2);
+        //floor->box = gf3d_model_load("models/boundingBox.model");
 
         if (i == 0) {
             temp = floor->position.x;
@@ -104,14 +110,16 @@ Level* level_load(const char* filename) {
                 return NULL;
             }
             desk->model = gf3d_model_load("models/desk.model");
+            desk->type = "furniture";
             if (!desk->model) slog("the desk model is a lie");
             desk->colorMod = GFC_COLOR_WHITE;
             desk->scaltion = gfc_vector3d(3,3,3);
             desk->rotation.z = -1.57;
             desk->position = gfc_vector3d(floor->position.x + floorLength * 0.2, floor->position.y + floorLength * 0.66, 0);
+            desk->bounds = gfc_box(desk->position.x - 1.5, desk->position.y - 3, desk->position.z, desk->position.x + 1.5, desk->position.y + 3, desk->position.z + 6);
+            //desk->box = gf3d_model_load("models/boundingBox.model");
             level->levelObjects[counter] = desk;
             counter++;
-            slog("got your desk");
         }
         else {
             for (int j = 1; j <= 4; j++) {
@@ -120,23 +128,20 @@ Level* level_load(const char* filename) {
 
                     shelf = entity_new();
                     shelf->model = gf3d_model_load("models/shelf.model");
+                    shelf->type = "furniture";
                     shelf->colorMod = GFC_COLOR_WHITE;
                     
-                    slog("made it here");
-
                     shelf->scaltion = gfc_vector3d(4, 4, 4);
                     shelf->rotation.z = 1.57;
                     shelf->position.x = (floor->position.x + (floorLength * (0.2 * j)) - (floorLength * 0.5));
                     shelf->position.y = floor->position.y + (floorLength * (0.33 * k) - (floorLength * 0.5));
                     shelf->position.z = 0;
-
-                    slog("made it farther");
+                    shelf->bounds = gfc_box(shelf->position.x - 0.8, shelf->position.y - 2, shelf->position.z, shelf->position.x + 0.8, shelf->position.y + 2, shelf->position.z + 12);
+                    //shelf->box = gf3d_model_load("models/boundingBox.model");
 
                     level->levelObjects[counter] = shelf;
 
-                    slog("made it super far");
                     counter++;
-                    slog("made it to the end");
                 }
             }
         }
@@ -144,27 +149,27 @@ Level* level_load(const char* filename) {
     }
     //create objects
     //powerups
-    boosts = totems = arms = mints = glasses = 0;
+    boostInt = totemInt = armInt = mintInt = glassesInt = 0;
     water = slime = cart = sleep = read = 0;
     
         //if (!boosts || !totems || !arms || !mints || !glasses || !water || !slime || !cart || !sleep || !read) return;
-        //speedBoost
         objectType = sj_object_get_value(data, "powerups");
         if (!objectType) return;
 
-        sj_object_get_int(objectType,"speedBoost",&boosts);
-        sj_object_get_int(objectType,"bionicArms",&arms);
-        sj_object_get_int(objectType,"totemOfUndying",&totems);
-        sj_object_get_int(objectType,"pocketMint",&mints);
-        sj_object_get_int(objectType,"xrayGlasses",&glasses);
+        sj_object_get_int(objectType,"speedBoost",&boostInt);
+        sj_object_get_int(objectType,"bionicArms",&armInt);
+        sj_object_get_int(objectType,"totemOfUndying",&totemInt);
+        sj_object_get_int(objectType,"pocketMint",&mintInt);
+        sj_object_get_int(objectType,"xrayGlasses",&glassesInt);
 
             //set object position math
-        int totalObjects = (8 * (size - 1)) + size + boosts + arms + totems + mints + glasses;
+        int totalObjects = (8 * (size - 1)) + size + boostInt + armInt + totemInt + mintInt + glassesInt;
         int whichShelf;
         objectPosition = gfc_vector3d(0, 0, 7);
 
-        for (int l = 0; l < boosts; l++) {
-            whichShelf = ((counter * 3) + (boosts * 7) + (totalObjects * 8)) % (8 * (size - 1));
+        //speedBoost
+        for (int l = 0; l < boostInt; l++) {
+            whichShelf = ((counter * 3) + (boostInt * 7) + (totalObjects * 8)) % (8 * (size - 1));
             for (int n = 0; n < max; n++) {
                 if (level->levelObjects[whichShelf]) {
                     objectPosition.x = level->levelObjects[whichShelf]->position.x + 2;
@@ -173,11 +178,102 @@ Level* level_load(const char* filename) {
             }
 
             speedBoost = entity_new();
+            speedBoost->type = "boost";
             speedBoost->model = gf3d_model_load("models/speedBoost.model");
             speedBoost->colorMod = GFC_COLOR_WHITE;
-            speedBoost->scaltion = gfc_vector3d(1, 1, 1);
+            speedBoost->scaltion = gfc_vector3d(1,1,1);
             speedBoost->rotation = gfc_vector3d(0, 0, 0);
             speedBoost->position = objectPosition;
+            speedBoost->bounds = gfc_box(speedBoost->position.x - 0.5, speedBoost->position.y - 2, speedBoost->position.z - 0.5, speedBoost->position.x + 0.5, speedBoost->position.y + 0.5, speedBoost->position.z + 0.5);
+            //speedBoost->box = gf3d_model_load("models/boundingBox.model");
+
+            counter++;
+        }
+        //bionicArms
+        for (int l = 0; l < armInt; l++) {
+            whichShelf = ((counter * 3) + (armInt * 7) + (totalObjects * 8)) % (8 * (size - 1));
+            for (int n = 0; n < max; n++) {
+                if (level->levelObjects[whichShelf]) {
+                    objectPosition.x = level->levelObjects[whichShelf]->position.x + 2;
+                    objectPosition.y = level->levelObjects[whichShelf]->position.y;
+                }
+            }
+
+            bionicArms = entity_new();
+            bionicArms->type = "arms";
+            bionicArms->model = gf3d_model_load("models/bionicArms.model");
+            bionicArms->colorMod = GFC_COLOR_WHITE;
+            bionicArms->scaltion = gfc_vector3d(1,1,1);
+            bionicArms->rotation = gfc_vector3d(0, 0, 0);
+            bionicArms->position = objectPosition;
+            bionicArms->bounds = gfc_box(bionicArms->position.x - 0.5, bionicArms->position.y - 2, bionicArms->position.z - 0.5, bionicArms->position.x + 0.5, bionicArms->position.y + 0.5, bionicArms->position.z + 0.5);
+            //bionicArms->box = gf3d_model_load("models/boundingBox.model");
+
+            counter++;
+        }
+        //totemOfUndying
+        for (int l = 0; l < totemInt; l++) {
+            whichShelf = ((counter * 3) + (totemInt * 7) + (totalObjects * 8)) % (8 * (size - 1));
+            for (int n = 0; n < max; n++) {
+                if (level->levelObjects[whichShelf]) {
+                    objectPosition.x = level->levelObjects[whichShelf]->position.x + 2;
+                    objectPosition.y = level->levelObjects[whichShelf]->position.y;
+                }
+            }
+
+            totemOfUndying = entity_new();
+            totemOfUndying->type = "totem";
+            totemOfUndying->model = gf3d_model_load("models/totemOfUndying.model");
+            totemOfUndying->colorMod = GFC_COLOR_WHITE;
+            totemOfUndying->scaltion = gfc_vector3d(1,1,1);
+            totemOfUndying->rotation = gfc_vector3d(0, 0, 0);
+            totemOfUndying->position = objectPosition;
+            totemOfUndying->bounds = gfc_box(totemOfUndying->position.x - 0.5, totemOfUndying->position.y - 2, totemOfUndying->position.z - 0.5, totemOfUndying->position.x + 0.5, totemOfUndying->position.y + 0.5, totemOfUndying->position.z + 0.5);
+            //totemOfUndying->box = gf3d_model_load("models/boundingBox.model");
+
+            counter++;
+        }
+        //pocketMints
+        for (int l = 0; l < mintInt; l++) {
+            whichShelf = ((counter * 3) + (mintInt * 7) + (totalObjects * 8)) % (8 * (size - 1));
+            for (int n = 0; n < max; n++) {
+                if (level->levelObjects[whichShelf]) {
+                    objectPosition.x = level->levelObjects[whichShelf]->position.x + 2;
+                    objectPosition.y = level->levelObjects[whichShelf]->position.y;
+                }
+            }
+
+            pocketMints = entity_new();
+            pocketMints->type = "mints";
+            pocketMints->model = gf3d_model_load("models/pocketMints.model");
+            pocketMints->colorMod = GFC_COLOR_WHITE;
+            pocketMints->scaltion = gfc_vector3d(1,1,1);
+            pocketMints->rotation = gfc_vector3d(0, 0, 0);
+            pocketMints->position = objectPosition;
+            pocketMints->bounds = gfc_box(pocketMints->position.x - 0.5, pocketMints->position.y - 2, pocketMints->position.z - 0.5, pocketMints->position.x + 0.5, pocketMints->position.y + 0.5, pocketMints->position.z + 0.5);
+            //pocketMints->box = gf3d_model_load("models/boundingBox.model");
+
+            counter++;
+        }
+        //xrayGlasses
+        for (int l = 0; l < glassesInt; l++) {
+            whichShelf = ((counter * 3) + (glassesInt * 7) + (totalObjects * 8)) % (8 * (size - 1));
+            for (int n = 0; n < max; n++) {
+                if (level->levelObjects[whichShelf]) {
+                    objectPosition.x = level->levelObjects[whichShelf]->position.x + 2;
+                    objectPosition.y = level->levelObjects[whichShelf]->position.y;
+                }
+            }
+
+            xrayGlasses = entity_new();
+            xrayGlasses->type = "glasses";
+            xrayGlasses->model = gf3d_model_load("models/xrayGlasses.model");
+            xrayGlasses->colorMod = GFC_COLOR_WHITE;
+            xrayGlasses->scaltion = gfc_vector3d(1,1,1);
+            xrayGlasses->rotation = gfc_vector3d(0, 0, 0);
+            xrayGlasses->position = objectPosition;
+            xrayGlasses->bounds = gfc_box(xrayGlasses->position.x - 0.5, xrayGlasses->position.y - 2, xrayGlasses->position.z - 0.5, xrayGlasses->position.x + 0.5, xrayGlasses->position.y + 0.5, xrayGlasses->position.z + 0.5);
+            //xrayGlasses->box = gf3d_model_load("models/boundingBox.model");
 
             counter++;
         }

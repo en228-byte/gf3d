@@ -142,7 +142,6 @@ int visitor_draw(Entity* self)
 
     gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
     gf3d_model_queue_render(self->box, mat, gfc_color8(128, 128, 128, 128));
-    slog("visitor drawn");
     return 1;
 }
 
