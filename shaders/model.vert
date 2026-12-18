@@ -14,20 +14,26 @@ out gl_PerVertex
     vec4 gl_Position;
 };
 
+const vec3 lightColor = vec3(1,1,1);
+
 layout(location = 0) in vec3 inPosition;
 layout(location = 1) in vec3 inNormal;
 layout(location = 2) in vec2 inUV;
 
 layout(location = 0) out vec2 outUV;
-layout(location = 1) out vec4 outNormal;
+layout(location = 1) out vec3 outNormal;
 layout(location = 2) out vec4 outColor;
+
 
 void main()
 {
     gl_Position = ubo.proj * ubo.view * ubo.model * vec4(inPosition, 1.0);
+
+    float ambientStrength = 1.5;
+    vec3 ambient = ambientStrength * lightColor;
+
     outUV = inUV;
 
-    mat3 normalMatrix = transpose(inverse(mat3(ubo.model)));
-    outNormal = vec4(normalize(normalMatrix * inNormal), 0.0);
-    outColor = ubo.color;
+    vec3 result = ambient * ubo.color.rgb;
+    outColor = vec4(result,ubo.color.a);
 }
