@@ -72,6 +72,10 @@ Level* level_load(const char* filename) {
     else {
         slog("size: %i", size);
     }
+    PlayerEntityData *playerData = (PlayerEntityData*)player_get_the()->data;
+    if (playerData->updradeLevel) {
+        size += playerData->updradeLevel;
+    }
     for (i = 0; i < size; i++) {
     Entity* floor, *desk, *shelf;
         slog("size is %i", size);
