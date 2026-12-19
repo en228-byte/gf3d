@@ -109,6 +109,7 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
 
         if (i == 0) {
             temp = floor->position.x;
+            level->bounds = gfc_box(-30, -30, 0, 150, ((size + 2) / 3) * 60 + 30, 20);
         }
         else if (i == 1) {
             floorLength = floor->position.x - temp;

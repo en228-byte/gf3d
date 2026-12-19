@@ -205,11 +205,11 @@ int player_update(Entity *self)
 {
     if (!self || !self->_inuse) return 0;
 
-    //if (entity_move_check(self, self->velocity) != 0) {
+    if (entity_move_check(self, self->velocity) != 0) {
         gfc_vector3d_add(self->position, self->position, self->velocity);
         self->bounds = gfc_box(self->position.x - minX, self->position.y - minY, self->position.z - minZ, maxX, maxY, maxZ);
 
-   // }
+    }
     return 1;
 }
 

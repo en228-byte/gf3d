@@ -245,7 +245,6 @@ int entity_move_check(Entity* self, GFC_Vector3D offset) {
 
 	aabb = self->bounds;
 
-	gfc_vector3d_add(aabb, self->bounds, self->position);
 	gfc_vector3d_add(aabb, aabb, offset);
 	if (!level_bounds_check(level_get_the(), aabb)) {
 		return 1;
