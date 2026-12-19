@@ -22,7 +22,8 @@ layout(location = 2) in vec2 inUV;
 
 layout(location = 0) out vec2 outUV;
 layout(location = 1) out vec3 outNormal;
-layout(location = 3) out vec3 FragPos;
+layout(location = 2) out vec3 FragPos;
+layout(location = 3) out vec4 colorMod;
 
 
 void main()
@@ -32,5 +33,6 @@ void main()
 
     outUV = inUV;
     outNormal = inNormal;
+    colorMod = ubo.color;
     
 }

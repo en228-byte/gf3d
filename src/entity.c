@@ -139,7 +139,23 @@ void this_entity_think(Entity* self)
 			return;
 		}
 	}
-	slog_sync();
+	if (entity_collision(self, get_player_one())) {
+		//PlayerEntityData* data = (PlayerEntityData*)get_player_one()->data;
+		//if (!data) return;
+		//slog("1 touching %i", data->whichPlayer);
+		if (self->type == "boost") {
+			slog("BOOSTED");
+		}
+		slog("test");
+		return;
+	}
+	if (entity_collision(self, get_player_two())) {
+		//PlayerEntityData* data = (PlayerEntityData*)get_player_two()->data;
+		//if (!data) return;
+		//slog("2 touching %i", data->whichPlayer);
+		slog("test 2");
+	}
+
 }
 
 void this_entity_draw(Entity* self)
@@ -179,15 +195,17 @@ void this_entity_draw(Entity* self)
 	//slog("we made it to the end of drawing");
 }
 
-Uint8 entity_collision(Entity* self, Entity* player) {
-	if (!self || !player) return;
+Uint8 entity_collision(Entity* self, Entity* other) {
+	if (!self || !other) return 0;
+	if (!self->_inuse) return 0;
+	if (!other->_inuse) return 0;
 
 	GFC_Box a, b;
 	a = self->bounds;
-	b = player->bounds;
+	b = other->bounds;
 
 	gfc_vector3d_add(a, a, self->position);
-	gfc_vector3d_add(b, b, player->position);
+	gfc_vector3d_add(b, b, other->position);
 	if (gfc_box_overlap(a, b)) {
 		return 1;
 	}

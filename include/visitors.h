@@ -13,6 +13,7 @@
 #include "gf3d_model.h"
 #include "gf3d_mesh.h"
 #include "entity.h"
+#include "mainLoop.h"
 #include "player.h"
 
 typedef struct {

@@ -28,7 +28,7 @@ Entity* visitor_spawn(GFC_Vector3D position)
     //self->draw = visitor_draw;
     self->position = position;
     self->scaltion = gfc_vector3d(0.8,0.8,0.8);
-    //self->bounds = gfc_box(self->position.x, self->position.y , self->position.z, maxX, maxY, maxZ);
+    self->bounds = gfc_box(self->position.x, self->position.y , self->position.z, maxX, maxY, maxZ);
     self->bounds = gfc_box(self->position.x - maxX, self->position.y -maxY, self->position.z - maxZ, self->position.x + maxX, self->position.y + maxY, self->position.z + maxZ);
     //self->box = gf3d_model_load("models/boundingBox.model");
     data->state = "IDLE";
@@ -62,21 +62,32 @@ int visitor_think(Entity* ent)
     }
     if (strcmp(data->state, "ASKING") == 0) {
         finishedTask(ent);
+        /*
         if (gfc_input_command_down("pandown")) {
             slog("DID IT");
             //completeTask(data->reqNum,);
         }
+        */
     }
     if (strcmp(data->state, "IDLE") == 0 || strcmp(data->state, "ANGRY") == 0) {
 
-    if (entity_collision(ent)) {
+    if (entity_collision(ent, get_player_one())) {
         data->state = "ANGRY";
         slog("im not touching you");
-        if (gfc_input_command_down("panright")) {
+        if (gfc_input_command_down("yes")) {
             slog("need some help");
             slog_sync();
             data->state = "ASKING";
-            visitor_request(ent);
+            //visitor_request(ent, get_player_one());
+        }
+    } else if (entity_collision(ent, get_player_two())) {
+        data->state = "ANGRY";
+        slog("im not touching you");
+        if (gfc_input_command_down("yes")) {
+            slog("need some help");
+            slog_sync();
+            data->state = "ASKING";
+            //visitor_request(ent, get_player_two());
         }
     }
     else {
@@ -157,8 +168,8 @@ int visitor_draw(Entity* self)
     boxScale = gfc_vector3d(self->bounds.w - self->bounds.x, self->bounds.h - self->bounds.y, self->bounds.d - self->bounds.z);
     boxRotation = gfc_vector3d(self->rotation.x, self->rotation.y, self->rotation.z);
 
-    gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
-    gf3d_model_queue_render(self->box, mat, gfc_color8(128, 128, 128, 128));
+    //gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
+    //gf3d_model_queue_render(self->box, mat, gfc_color8(128, 128, 128, 128));
     return 1;
 }
 

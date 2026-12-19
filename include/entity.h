@@ -56,7 +56,7 @@ void this_entity_think(Entity* self);
 
 void this_entity_draw(Entity* self);
 
-Uint8 entity_collision(Entity* self);
+Uint8 entity_collision(Entity* self, Entity* player);
 
 int entity_move_check(Entity* self, GFC_Vector3D offset);
 
