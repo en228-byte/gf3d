@@ -14,6 +14,7 @@
 #include "gf3d_model.h"
 #include "gf3d_mesh.h"
 #include "entity.h"
+#include "gfc_audio.h"
 #include "visitors.h"
 
 typedef struct

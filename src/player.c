@@ -150,6 +150,12 @@ int player_think(Entity *self)
         }
     }
     if (self->velocity.y != 0 || self->velocity.x != 0) {
+        const char *str;
+        GFC_Sound *step;
+        str = "sounds/effects/footstep.wav";
+        if (str) {
+            step = gfc_sound_load(str, 1.0, 1);
+        }
         if (walkCount < 60) {
             walkCount += 1;
         }
@@ -162,6 +168,7 @@ int player_think(Entity *self)
         }
         else if (walkCount < 30) {
             data->curModel = data->altLeftBack;
+            gfc_sound_play(step, 1, 100, -1);
         }
         else if (walkCount < 45) {
             data->curModel = data->altRightBent;
