@@ -38,9 +38,10 @@ typedef struct {
 	Model			*altLeftBent;
 	Model			*altRightBent;
 	Model			*curModel;
+	Bool			coop;
+	int				walkCount;
+	int				whichPlayer;
 } PlayerEntityData;
-
-Entity* player_get_the();
 
 Entity *player_spawn(GFC_Vector3D position);
 
@@ -54,9 +55,9 @@ int player_free(Entity *ent);
 
 int player_draw(Entity* self);
 
-void addTask(Task* task);
+void addTask(Task* task, Entity* thisPlayer);
 
-void completeTask(Entity* self);
+void completeTask(Entity* self, Entity* player);
 
 void player_reset(Entity* self);
 

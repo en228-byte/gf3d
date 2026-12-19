@@ -20,6 +20,7 @@
 #include "entity.h"
 #include "player.h"
 #include "level.h"
+#include "mainLoop.h"
 #include "visitors.h"
 
 #include "gf3d_vgraphics.h"
@@ -46,6 +47,11 @@ int main(int argc,char *argv[])
     //local variables
     //Sprite *bg;
     Bool inGame = false;
+    Bool coop = false;
+    currentLoop* game;
+    game = loop_new();
+    game->coop = coop;
+    game->currentLevelName = "levels/testLevel.level";
     Level* curLevel;
     Entity  *agumon;
     GFC_Matrix4 mat;
@@ -76,7 +82,7 @@ int main(int argc,char *argv[])
     slog("test1");
     gf2d_mouse_load("actors/mouse.actor");
     agumon = player_spawn(gfc_vector3d(0, -5, 10));
-   
+    set_player_one(agumon);
 
     view = gf3d_vgraphics_get_view_matrix();
     slog_sync();
@@ -108,7 +114,7 @@ int main(int argc,char *argv[])
             gf2d_font_draw_line_tag("press A to start", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(500, 500));
             if (gfc_input_command_down("item_left")) {
                 inGame = true; // start condition
-                curLevel = level_load("levels/testLevel.level");
+                curLevel = level_load("levels/testLevel.level", game);
             }
         }
         if (inGame) {

@@ -64,7 +64,7 @@ int visitor_think(Entity* ent)
         finishedTask(ent);
         if (gfc_input_command_down("pandown")) {
             slog("DID IT");
-            completeTask(data->reqNum);
+            //completeTask(data->reqNum,);
         }
     }
     if (strcmp(data->state, "IDLE") == 0 || strcmp(data->state, "ANGRY") == 0) {
@@ -181,6 +181,7 @@ int visitor_free(Entity* self)
 //visitor request from librarian
 void visitor_request(Entity* self)
 {
+    /*
     Visitor* data;
     PlayerEntityData* pd;
     Entity* player;
@@ -191,7 +192,7 @@ void visitor_request(Entity* self)
     if (!self || !self->data) return;
 
     data = (Visitor*)self->data;
-    player = player_get_the();
+    player = thisPlayer;
     if (!data || !player || !player->data) return;
 
     pd = (PlayerEntityData*)player->data;
@@ -203,11 +204,13 @@ void visitor_request(Entity* self)
 
     addTask(thisTask);
     slog_sync();
+    */
 }
 
 //visitor rate librarian
 char* visitor_rate(Entity* self)
 {
+    /*
     int grade;
     Visitor* data;
     PlayerEntityData* pd;
@@ -216,7 +219,7 @@ char* visitor_rate(Entity* self)
     if (!self || !self->data) return;
 
     data = (Visitor*)self->data;
-    player = player_get_the();
+    player = thisPlayer;
     if (!data || !player || !player->data) return;
 
     pd = (PlayerEntityData*)player->data;
@@ -245,6 +248,8 @@ char* visitor_rate(Entity* self)
     else {
         pd->satisfaction = grade;
     }
+    */
+    return NULL;
 }
 
 const char setState(const char state)
@@ -267,6 +272,7 @@ int isTask(Entity* ent) {
 }
 
 int finishedTask(Entity* self) {
+   /*
     Visitor* data;
     PlayerEntityData* pd;
     Entity* player;
@@ -274,7 +280,7 @@ int finishedTask(Entity* self) {
     if (!self || !self->data) return;
 
     data = (Visitor*)self->data;
-    player = player_get_the();
+    player = thisPlayer;
     if (!data || !player || !player->data) return 0;
 
     pd = (PlayerEntityData*)player->data;
@@ -286,4 +292,6 @@ int finishedTask(Entity* self) {
 
     data->state = visitor_rate(self);
     slog("%s", data->state);
+   */
+    return 0;
 }

@@ -179,15 +179,15 @@ void this_entity_draw(Entity* self)
 	//slog("we made it to the end of drawing");
 }
 
-Uint8 entity_collision(Entity* self) {
-	if (!self || !player_get_the()) return;
+Uint8 entity_collision(Entity* self, Entity* player) {
+	if (!self || !player) return;
 
 	GFC_Box a, b;
 	a = self->bounds;
-	b = player_get_the()->bounds;
+	b = player->bounds;
 
 	gfc_vector3d_add(a, a, self->position);
-	gfc_vector3d_add(b, b, player_get_the()->position);
+	gfc_vector3d_add(b, b, player->position);
 	if (gfc_box_overlap(a, b)) {
 		return 1;
 	}

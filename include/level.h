@@ -10,6 +10,7 @@
 
 #include "gf3d_pipeline.h"
 
+#include "mainLoop.h"
 #include "gf3d_model.h"
 #include "gf3d_mesh.h"
 #include "entity.h"
@@ -34,7 +35,7 @@ Level* level_get_the();
 
 Level* level_new();
 
-Level* level_load(const char* filename);
+Level* level_load(const char* filename, currentLoop* curLoop);
 
 void level_free(Level* level);
 

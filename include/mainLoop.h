@@ -14,14 +14,29 @@
 #include "gf3d_mesh.h"
 #include "entity.h"
 #include "visitors.h"
-#include "level.h"
 
 typedef struct
 {
 	Bool	inGame;
 	Bool	coop;
-	Level*	currentLevel;
-
+	char	currentLevelName;
+	SJson* json;
 } currentLoop;
+
+void start_loop(currentLoop* loop);
+
+void end_loop(currentLoop* loop);
+
+currentLoop* loop_new();
+
+Entity* get_player_one();
+
+Entity* get_player_two();
+
+void set_player_one(Entity* one);
+
+void set_player_two(Entity* two);
+
+char* get_next_level(SJson* json);
 
 #endif

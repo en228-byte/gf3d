@@ -1,12 +1,6 @@
 #include "simple_logger.h"
 #include "player.h"
 
-static Entity* thePlayer;
-int walkCount = 0;
-
-Entity* player_get_the() {
-    return thePlayer;
-}
 
 const float maxX = 1;
 const float minX = 1;
@@ -18,7 +12,7 @@ const float maxZ = 0.1;
 const float minZ = 7;
 
 
-Entity* player_spawn(GFC_Vector3D position)
+Entity* player_spawn(GFC_Vector3D position, Bool coop, int whichPlayer)
 {
     PlayerEntityData* data;
     Entity* self;
@@ -42,16 +36,23 @@ Entity* player_spawn(GFC_Vector3D position)
     data->altLeftBent = gf3d_model_load("models/player/leftBent.model");
     data->altRightBack = gf3d_model_load("models/player/rightBack.model");
     data->altRightBent = gf3d_model_load("models/player/rightBent.model");
+    data->walkCount = 0;
     data->curModel = self->model;
+    data->whichPlayer = whichPlayer;
+    if (coop) {
+        data->coop = true;
+    }
+    else {
+        data->coop = false;
+    }
     self->data = data;
 
-    thePlayer = self;
-    return thePlayer;
+    return self;
 }
 
 int player_think(Entity *self)
 {
-    Entity* player = player_get_the();
+    Entity* player = self;
     PlayerEntityData* data = (PlayerEntityData*)player->data;
     float max;
 
@@ -69,7 +70,7 @@ int player_think(Entity *self)
         slog("we doin this");
     }
     if (gfc_input_command_released("panup")) {
-        completeTask(self);
+        completeTask(0,self);
     }
 
     if (gfc_input_command_released("yes")) {
@@ -156,32 +157,32 @@ int player_think(Entity *self)
         if (str) {
             step = gfc_sound_load(str, 1.0, 1);
         }
-        if (walkCount < 60) {
-            walkCount += 1;
+        if (data->walkCount < 60) {
+            data->walkCount += 1;
         }
         else {
-            walkCount = 0;
+            data->walkCount = 0;
         }
 
-        if (walkCount < 15) {
+        if (data->walkCount < 15) {
             data->curModel = data->altLeftBent;
         }
-        else if (walkCount < 30) {
+        else if (data->walkCount < 30) {
             data->curModel = data->altLeftBack;
             gfc_sound_play(step, 1, 100, -1);
         }
-        else if (walkCount < 45) {
+        else if (data->walkCount < 45) {
             data->curModel = data->altRightBent;
         }
-        else if (walkCount < 60) {
+        else if (data->walkCount < 60) {
             data->curModel = data->altRightBack;
         }
 
-        slog("walk count %i", walkCount);
+        slog("walk count %i", data->walkCount);
     }
     else {
         data->curModel = player->model;
-        walkCount = 0;
+        data->walkCount = 0;
     }
     //mouse to turn head
     if (gf2d_mouse_moved()) {
@@ -220,7 +221,7 @@ int player_draw(Entity *self)
 
         if (!data->curModel) {
             slog("model issue entity");
-            data->curModel = player_get_the()->model;
+            data->curModel = self->model;
         }
         if (!self->mat) {
             slog("matrix issue entity");
@@ -241,7 +242,6 @@ int player_draw(Entity *self)
 int player_free(Entity* self)
 {
     if (!self || !self->data) return 0;
-    thePlayer = NULL;
     PlayerEntityData *data = (PlayerEntityData*)self->data;
     free(data);
     self->data = NULL;
@@ -274,8 +274,8 @@ void upgradeLibrary(Entity* self) {
 }
 */
 
-void addTask(Task* task) {
-    Entity* player = player_get_the();
+void addTask(Task* task, Entity *thisPlayer) {
+    Entity* player = thisPlayer;
     PlayerEntityData* data = (PlayerEntityData*)player->data;
 
     if (!player || !data) return;
@@ -289,8 +289,8 @@ void addTask(Task* task) {
     data->taskCount++;
 }
 
-void completeTask(int id) {
-    PlayerEntityData* data = (PlayerEntityData*)player_get_the()->data;
+void completeTask(int id, Entity* player) {
+    PlayerEntityData* data = (PlayerEntityData*)player->data;
     int counter;
     counter = 0;
 
@@ -302,7 +302,14 @@ void completeTask(int id) {
     }
 }
 
-void player_reset(Entity* self)
+void player_reset(Entity* player)
 {
-    self->position = gfc_vector3d(0, -5, 10);
+    if (!player) return;
+    PlayerEntityData* data = (PlayerEntityData*)player->data;
+    if (data->whichPlayer == 1) {
+        player->position = gfc_vector3d(0, -5, 10);
+    }
+    else {
+        player->position = gfc_vector3d(-10, -5, 10);
+    }
 }

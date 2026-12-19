@@ -18,7 +18,7 @@ Level* level_new(){
     return level;
 }
 
-Level* level_load(const char* filename) {
+Level* level_load(const char* filename, currentLoop* curLoop) {
     SJson* json, *objectType, *data;
     const char* str;
     Level* level;
@@ -75,10 +75,15 @@ Level* level_load(const char* filename) {
     else {
         slog("size: %i", size);
     }
-    PlayerEntityData *playerData = (PlayerEntityData*)player_get_the()->data;
-    if (playerData->updradeLevel) {
+    Entity* player = get_player_one();
+    if (!player) {
+        slog("cant get player one");
+    }
+    PlayerEntityData *playerData = (PlayerEntityData*)player->data;
+    if (playerData && playerData->updradeLevel) {
         size += playerData->updradeLevel;
     }
+    ///*
     for (i = 0; i < size; i++) {
     Entity* floor, *desk, *shelf;
         slog("size is %i", size);
@@ -375,6 +380,7 @@ Level* level_load(const char* filename) {
 
             counter++;
         }
+    //*/
 
 
     str = sj_object_get_string(data, "music");
@@ -390,6 +396,7 @@ Level* level_load(const char* filename) {
     level->json = json;
     theLevel = level;
     return theLevel;
+
 }
 
 void level_free(Level* level) {
@@ -400,7 +407,8 @@ void level_free(Level* level) {
     entity_free(level->world);
     Mix_HaltMusic();
     Mix_FreeMusic(level->backgroundMusic);
-    player_reset(player_get_the());
+    player_reset(get_player_one());
+    player_reset(get_player_two());
     for (i = 0; i < max; i++)
     {
         if (level->levelObjects[i])
