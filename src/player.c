@@ -29,7 +29,7 @@ Entity* player_spawn(GFC_Vector3D position, int whichPlayer)
     self->free = player_free;
     self->position = position;
     self->bounds = gfc_box(self->position.x - minX, self->position.y - minY, self->position.z - minZ, maxX, maxY, maxZ);
-    //self->box = gf3d_model_load("models/boundingBox.model");
+    self->box = gf3d_model_load("models/boundingBox.model");
     self->rotation = gfc_vector3d(0, 0, 1.5);
     self->type = "player";
     data->updradeLevel = 0;
@@ -236,8 +236,8 @@ int player_draw(Entity *self)
         boxScale = gfc_vector3d(self->bounds.w, self->bounds.h, self->bounds.d);
         boxRotation = gfc_vector3d(self->rotation.x, self->rotation.y, self->rotation.z);
 
-        gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
-        gf3d_model_queue_render(self->box, mat, gfc_color8(128, 128, 128, 128));
+       //gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
+        //gf3d_model_queue_render(self->box, mat, gfc_color8(128, 128, 128, 128));
         return 1;
 }
 
@@ -245,7 +245,9 @@ int player_free(Entity* self)
 {
     if (!self || !self->data) return 0;
     PlayerEntityData *data = (PlayerEntityData*)self->data;
-    set_player_two(NULL);
+    if (get_player_two) {
+        set_player_two(NULL);
+    }
     free(data);
     self->data = NULL;
 
