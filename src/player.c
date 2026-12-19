@@ -12,7 +12,7 @@ const float maxZ = 0.1;
 const float minZ = 7;
 
 
-Entity* player_spawn(GFC_Vector3D position, Bool coop, int whichPlayer)
+Entity* player_spawn(GFC_Vector3D position, int whichPlayer)
 {
     PlayerEntityData* data;
     Entity* self;
@@ -39,12 +39,6 @@ Entity* player_spawn(GFC_Vector3D position, Bool coop, int whichPlayer)
     data->walkCount = 0;
     data->curModel = self->model;
     data->whichPlayer = whichPlayer;
-    if (coop) {
-        data->coop = true;
-    }
-    else {
-        data->coop = false;
-    }
     self->data = data;
 
     return self;
@@ -69,9 +63,6 @@ int player_think(Entity *self)
 
         slog("we doin this");
     }
-    if (gfc_input_command_released("panup")) {
-        completeTask(0,self);
-    }
 
     if (gfc_input_command_released("yes")) {
         data->rev = !data->rev;
@@ -90,44 +81,18 @@ int player_think(Entity *self)
     else {
         max = 0.001;
     }
+    if (data->whichPlayer == 1) {
     if (!data->rev) {
 
+    // for player 1, wasd
     //movement side to side
-    if (gfc_input_command_down("item_left")) {
-        if (self->velocity.x > -0.5) {
-            self->velocity.x -= max;
-        }
-    }
-    else if (gfc_input_command_down("item_right")) {
-        if (self->velocity.x < 0.5) {
-            self->velocity.x += max;
-        }
-    }
-    else {
-        self->velocity.x = 0;
-    }
-    //movement forward and back
-    if (gfc_input_command_down("item_down")) {
-        if (self->velocity.y > -0.5) {
-            self->velocity.y -= max;
-        }
-    }
-    else if (gfc_input_command_down("item_up")) {
-        if (self->velocity.y < 0.5) {
-            self->velocity.y += max;
-        }
-    }
-    else {
-        self->velocity.y = 0;
-    }
-    }
-    else {
-        if (gfc_input_command_down("item_right")) {
+
+        if (gfc_input_command_down("item_left")) {
             if (self->velocity.x > -0.5) {
                 self->velocity.x -= max;
             }
         }
-        else if (gfc_input_command_down("item_left")) {
+        else if (gfc_input_command_down("item_right")) {
             if (self->velocity.x < 0.5) {
                 self->velocity.x += max;
             }
@@ -136,18 +101,48 @@ int player_think(Entity *self)
             self->velocity.x = 0;
         }
         //movement forward and back
-        if (gfc_input_command_down("item_up")) {
+        if (gfc_input_command_down("item_down")) {
             if (self->velocity.y > -0.5) {
                 self->velocity.y -= max;
             }
         }
-        else if (gfc_input_command_down("item_down")) {
+        else if (gfc_input_command_down("item_up")) {
             if (self->velocity.y < 0.5) {
                 self->velocity.y += max;
             }
         }
         else {
             self->velocity.y = 0;
+        }
+        }
+        else {
+            if (gfc_input_command_down("item_right")) {
+                if (self->velocity.x > -0.5) {
+                    self->velocity.x -= max;
+                }
+            }
+            else if (gfc_input_command_down("item_left")) {
+                if (self->velocity.x < 0.5) {
+                    self->velocity.x += max;
+                }
+            }
+            else {
+                self->velocity.x = 0;
+            }
+            //movement forward and back
+            if (gfc_input_command_down("item_up")) {
+                if (self->velocity.y > -0.5) {
+                    self->velocity.y -= max;
+                }
+            }
+            else if (gfc_input_command_down("item_down")) {
+                if (self->velocity.y < 0.5) {
+                    self->velocity.y += max;
+                }
+            }
+            else {
+                self->velocity.y = 0;
+            }
         }
     }
     if (self->velocity.y != 0 || self->velocity.x != 0) {

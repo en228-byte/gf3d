@@ -43,7 +43,7 @@ typedef struct {
 	int				whichPlayer;
 } PlayerEntityData;
 
-Entity *player_spawn(GFC_Vector3D position);
+Entity *player_spawn(GFC_Vector3D position, int whichPlayer);
 
 //player think
 int player_think(Entity *ent);

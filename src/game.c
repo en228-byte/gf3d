@@ -82,7 +82,7 @@ int main(int argc,char *argv[])
     
     slog("test1");
     gf2d_mouse_load("actors/mouse.actor");
-    playerOne = player_spawn(gfc_vector3d(0, -5, 10));
+    playerOne = player_spawn(gfc_vector3d(0, -5, 10), 1);
     set_player_one(playerOne);
 
     view1 = gf3d_vgraphics_get_view_matrix();
@@ -122,7 +122,7 @@ int main(int argc,char *argv[])
             if (gfc_input_command_down("panup")) {
                 gf2d_font_draw_line_tag("co-op on", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(300, 10));
                 coop = true; // start condition
-                playerTwo = player_spawn(gfc_vector3d(-10, -5, 10));
+                playerTwo = player_spawn(gfc_vector3d(-10, -5, 10), 2);
                 set_player_two(playerTwo);
             }
         }
