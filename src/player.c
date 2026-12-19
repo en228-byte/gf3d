@@ -49,6 +49,7 @@ int player_think(Entity *self)
     Entity* player = self;
     PlayerEntityData* data = (PlayerEntityData*)player->data;
     float max;
+    char *whichLeft,*whichRight,*whichForward,*whichBack;
 
     if (!player || !data) return 0;
     if (!self || !self->_inuse) return 0;
@@ -81,47 +82,31 @@ int player_think(Entity *self)
     else {
         max = 0.001;
     }
+    if (!data->whichPlayer) return;
     if (data->whichPlayer == 1) {
-    if (!data->rev) {
+        whichLeft = "item_left";
+        whichRight = "item_right";
+        whichForward = "item_up";
+        whichBack = "item_down";
+    }
+    else {
+        whichLeft = "panleft";
+        whichRight = "panright";
+        whichForward = "panup";
+        whichBack = "pandown";
+    }
+    if (!whichRight || !whichLeft || !whichForward || !whichBack) return;
+        if (!data->rev) {
 
-    // for player 1, wasd
-    //movement side to side
+            // for player 1, wasd
+            //movement side to side
 
-        if (gfc_input_command_down("item_left")) {
-            if (self->velocity.x > -0.5) {
-                self->velocity.x -= max;
-            }
-        }
-        else if (gfc_input_command_down("item_right")) {
-            if (self->velocity.x < 0.5) {
-                self->velocity.x += max;
-            }
-        }
-        else {
-            self->velocity.x = 0;
-        }
-        //movement forward and back
-        if (gfc_input_command_down("item_down")) {
-            if (self->velocity.y > -0.5) {
-                self->velocity.y -= max;
-            }
-        }
-        else if (gfc_input_command_down("item_up")) {
-            if (self->velocity.y < 0.5) {
-                self->velocity.y += max;
-            }
-        }
-        else {
-            self->velocity.y = 0;
-        }
-        }
-        else {
-            if (gfc_input_command_down("item_right")) {
+            if (gfc_input_command_down(whichLeft)) {
                 if (self->velocity.x > -0.5) {
                     self->velocity.x -= max;
                 }
             }
-            else if (gfc_input_command_down("item_left")) {
+            else if (gfc_input_command_down(whichRight)) {
                 if (self->velocity.x < 0.5) {
                     self->velocity.x += max;
                 }
@@ -130,12 +115,12 @@ int player_think(Entity *self)
                 self->velocity.x = 0;
             }
             //movement forward and back
-            if (gfc_input_command_down("item_up")) {
+            if (gfc_input_command_down(whichBack)) {
                 if (self->velocity.y > -0.5) {
                     self->velocity.y -= max;
                 }
             }
-            else if (gfc_input_command_down("item_down")) {
+            else if (gfc_input_command_down(whichForward)) {
                 if (self->velocity.y < 0.5) {
                     self->velocity.y += max;
                 }
@@ -143,8 +128,36 @@ int player_think(Entity *self)
             else {
                 self->velocity.y = 0;
             }
-        }
-    }
+            }
+            else {
+                if (gfc_input_command_down(whichRight)) {
+                    if (self->velocity.x > -0.5) {
+                        self->velocity.x -= max;
+                    }
+                }
+                else if (gfc_input_command_down(whichLeft)) {
+                    if (self->velocity.x < 0.5) {
+                        self->velocity.x += max;
+                    }
+                }
+                else {
+                    self->velocity.x = 0;
+                }
+                //movement forward and back
+                if (gfc_input_command_down(whichForward)) {
+                    if (self->velocity.y > -0.5) {
+                        self->velocity.y -= max;
+                    }
+                }
+                else if (gfc_input_command_down(whichBack)) {
+                    if (self->velocity.y < 0.5) {
+                        self->velocity.y += max;
+                    }
+                }
+                else {
+                    self->velocity.y = 0;
+                }
+            }
     if (self->velocity.y != 0 || self->velocity.x != 0) {
         const char *str;
         GFC_Sound *step;
