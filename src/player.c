@@ -64,7 +64,7 @@ int player_think(Entity *self)
     //cheats
     if (gfc_input_command_released("nextelement")) {
         Entity* testNPC;
-        testNPC = visitor_spawn(gfc_vector3d(self->position.x + 10, self->position.y + 10, 6));
+        testNPC = visitor_spawn(gfc_vector3d(self->position.x + 10, self->position.y + 10, 10));
 
         slog("we doin this");
     }

@@ -5,22 +5,32 @@
 
 Entity* visitor_spawn(GFC_Vector3D position)
 {
+    const float maxX = 1;
+    const float minX = 1;
+
+    const float maxY = 1;
+    const float minY = 1.5;
+
+    const float maxZ = 4;
+    const float minZ = 7;
+
     Visitor* data;
     Entity* self;
     self = entity_new();
     data = gfc_allocate_array(sizeof(Visitor), 1);
     if (!self) return NULL;
 
-    self->model = gf3d_model_load("models/npc/npc.model");
+    self->model = gf3d_model_load("models/player/standing.model");
     self->colorMod = GFC_COLOR_RED;
     self->update = visitor_update;
     self->think = visitor_think;
     self->free = visitor_free;
-    self->draw = visitor_draw;
+    //self->draw = visitor_draw;
     self->position = position;
-    self->scaltion = gfc_vector3d(2,2,2);
-    self->bounds = gfc_box(self->position.x, self->position.y, self->position.z, 5, 5, 8);
-    self->box = gf3d_model_load("models/boundingBox.model");
+    self->scaltion = gfc_vector3d(0.8,0.8,0.8);
+    //self->bounds = gfc_box(self->position.x, self->position.y , self->position.z, maxX, maxY, maxZ);
+    self->bounds = gfc_box(self->position.x - maxX, self->position.y -maxY, self->position.z - maxZ, self->position.x + maxX, self->position.y + maxY, self->position.z + maxZ);
+    //self->box = gf3d_model_load("models/boundingBox.model");
     data->state = "IDLE";
     self->data = data;
 
@@ -94,30 +104,37 @@ int visitor_update(Entity* ent)
 
     if (strcmp(curState, "ASKING") == 0) {
         //ent->model->texture = gf3d_texture_load("models/npc/teal.png");
+        //slog("asking...");
         ent->colorMod = GFC_COLOR_CYAN;
     }
     else if (strcmp(curState, "IDLE") == 0 || strcmp(curState, "LEAVING") == 0) {
         //ent->model->texture = gf3d_texture_load("models/npc/grey.png");
+        //slog("nah...");
         ent->colorMod = GFC_COLOR_GREY;
     }
     else if (strcmp(curState, "ANGRY") == 0) {
         //ent->model->texture = gf3d_texture_load("models/npc/red.jpg");
+        //slog("grrr...");
         ent->colorMod = GFC_COLOR_RED;
     }
     else if (strcmp(curState, "UPSET") == 0) {
         //ent->model->texture = gf3d_texture_load("models/npc/orange.png");
+        //slog("ugh...");
         ent->colorMod = GFC_COLOR_ORANGE;
     }
     else if (strcmp(curState, "NEUTRAL") == 0) {
         //ent->model->texture = gf3d_texture_load("models/npc/yellow.jpg");
+        //slog("ok...");
         ent->colorMod = GFC_COLOR_YELLOW;
     }
     else if (strcmp(curState, "HAPPY") == 0) {
        // ent->model->texture = gf3d_texture_load("models/npc/green.jpg");
+        //slog("nice...!");
         ent->colorMod = GFC_COLOR_GREEN;
     }
     else if (strcmp(curState, "ELATED") == 0) {
         //ent->model->texture = gf3d_texture_load("models/npc/pink.jpg");
+        //slog("great...!");
         ent->colorMod = GFC_COLOR_MAGENTA;
     }
     else {
