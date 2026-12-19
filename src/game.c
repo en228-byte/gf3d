@@ -53,9 +53,10 @@ int main(int argc,char *argv[])
     game->coop = coop;
     game->currentLevelName = "levels/testLevel.level";
     Level* curLevel;
-    Entity  *agumon;
+    Entity  *playerOne;
+    Entity* playerTwo;
     GFC_Matrix4 mat;
-    GFC_Matrix4* view;
+    GFC_Matrix4* view1;
     GFC_Vector3D offset = { 0,-25,20 };
     slog_sync();
     //initializtion    
@@ -81,10 +82,10 @@ int main(int argc,char *argv[])
     
     slog("test1");
     gf2d_mouse_load("actors/mouse.actor");
-    agumon = player_spawn(gfc_vector3d(0, -5, 10));
-    set_player_one(agumon);
+    playerOne = player_spawn(gfc_vector3d(0, -5, 10));
+    set_player_one(playerOne);
 
-    view = gf3d_vgraphics_get_view_matrix();
+    view1 = gf3d_vgraphics_get_view_matrix();
     slog_sync();
     // main game loop    
     while(!_done)
@@ -101,7 +102,7 @@ int main(int argc,char *argv[])
             entity_system_update();
            // gfc_vector3d_rotate_about_z(&offset, 0.05);
             //camera updaes
-            gfc_matrix4_view(*view, gfc_vector3d_added(gfc_vector3d(agumon->position.x,agumon->position.y,0),gfc_vector3d(offset.x,offset.y,offset.z)), gfc_vector3d(agumon->position.x, agumon->position.y, 3), gfc_vector3d(0, 0, 3));
+            gfc_matrix4_view(*view1, gfc_vector3d_added(gfc_vector3d(playerOne->position.x, playerOne->position.y,0),gfc_vector3d(offset.x,offset.y,offset.z)), gfc_vector3d(playerOne->position.x, playerOne->position.y, 3), gfc_vector3d(0, 0, 3));
         
             //3d draws
             slog_sync();
@@ -115,6 +116,14 @@ int main(int argc,char *argv[])
             if (gfc_input_command_down("item_left")) {
                 inGame = true; // start condition
                 curLevel = level_load("levels/testLevel.level", game);
+            }
+
+            gf2d_font_draw_line_tag("Press the UP arrow key to add a second player", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(300, 100));
+            if (gfc_input_command_down("panup")) {
+                gf2d_font_draw_line_tag("co-op on", FT_H1, GFC_COLOR_WHITE, gfc_vector2d(300, 10));
+                coop = true; // start condition
+                playerTwo = player_spawn(gfc_vector3d(-10, -5, 10));
+                set_player_two(playerTwo);
             }
         }
         if (inGame) {
