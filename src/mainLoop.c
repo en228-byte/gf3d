@@ -1,8 +1,8 @@
 #include "simple_logger.h"
 #include "mainLoop.h"
 
-static Entity* playerOne;
-static Entity* playerTwo;
+Entity* playerOne;
+Entity* playerTwo;
 
 void start_loop(currentLoop* loop){
     

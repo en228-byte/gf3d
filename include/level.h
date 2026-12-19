@@ -21,7 +21,6 @@ typedef struct
 {
     //Model          *terrain;
     //Model          *skybox;
-    Entity         *world;
     Entity         *levelObjects[100];
     GFC_Box         bounds; //dont let anything leave
     GFC_TextLine    skyFile;

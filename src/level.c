@@ -386,11 +386,11 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
     str = sj_object_get_string(data, "music");
     slog("testing music DOOOOOOOOOOOOOOO REEEEEEEEEEEEEEEEEEEE MIIIIIIIIIIIIIIIIIIIIIII FAAAAAAAAAAAAAAAAAAAAA SOOOOOOOOOOOOOOOOO LAAAAAAAAAAAAAAAAAAAAA TIIIIIIIIIIIIIIIIIIIIIIII DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
     if (str) {
-        level->backgroundMusic = gfc_sound_load(str,1.0,1);
+        level->backgroundMusic = gfc_sound_load(str,1.0,3);
         if (level->backgroundMusic) {
             gfc_line_cpy(level->musicFile, str);
             slog("working music");
-            gfc_sound_play(level->backgroundMusic, -1, 100, -1);
+            gfc_sound_play(level->backgroundMusic, -1, 100, 3);
         }
     }
     level->json = json;
@@ -402,20 +402,21 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
 void level_free(Level* level) {
     int i,max;
 
+    if (!level->levelObjects) return;
     max = sizeof(level->levelObjects) / sizeof(level->levelObjects[0]);
 
-    entity_free(level->world);
-    Mix_HaltMusic();
-    Mix_FreeMusic(level->backgroundMusic);
+    if (!level || !level->backgroundMusic) return;
+    gfc_sound_free(level->backgroundMusic);
+    gfc_sound_clear_all();
     player_reset(get_player_one());
-    player_reset(get_player_two());
+    entity_free(get_player_two());
     for (i = 0; i < max; i++)
     {
         if (level->levelObjects[i])
         {
+            entity_free(level->levelObjects[i]);
     /*
     */
-            entity_free(level->levelObjects[i]);
         }
     }
 

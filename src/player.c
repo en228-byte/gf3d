@@ -163,7 +163,7 @@ int player_think(Entity *self)
         GFC_Sound *step;
         str = "sounds/effects/footstep.wav";
         if (str) {
-            step = gfc_sound_load(str, 1.0, 1);
+            step = gfc_sound_load(str, 1.0, data->whichPlayer);
         }
         if (data->walkCount < 60) {
             data->walkCount += 1;
@@ -177,7 +177,7 @@ int player_think(Entity *self)
         }
         else if (data->walkCount < 30) {
             data->curModel = data->altLeftBack;
-            gfc_sound_play(step, 1, 100, -1);
+            gfc_sound_play(step, 1, 100, data->whichPlayer);
         }
         else if (data->walkCount < 45) {
             data->curModel = data->altRightBent;
@@ -251,6 +251,7 @@ int player_free(Entity* self)
 {
     if (!self || !self->data) return 0;
     PlayerEntityData *data = (PlayerEntityData*)self->data;
+    set_player_two(NULL);
     free(data);
     self->data = NULL;
 
