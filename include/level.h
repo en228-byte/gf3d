@@ -27,7 +27,7 @@ typedef struct
     GFC_TextLine    terrainFile;
     GFC_TextLine    musicFile;
     SJson          *json;
-    Mix_Music      *backgroundMusic;
+    GFC_Sound      *backgroundMusic;
 } Level;
 
 Level* level_get_the();

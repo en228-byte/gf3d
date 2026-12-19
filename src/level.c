@@ -378,15 +378,14 @@ Level* level_load(const char* filename) {
 
 
     str = sj_object_get_string(data, "music");
-    slog("testing music");
+    slog("testing music DOOOOOOOOOOOOOOO REEEEEEEEEEEEEEEEEEEE MIIIIIIIIIIIIIIIIIIIIIII FAAAAAAAAAAAAAAAAAAAAA SOOOOOOOOOOOOOOOOO LAAAAAAAAAAAAAAAAAAAAA TIIIIIIIIIIIIIIIIIIIIIIII DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
     if (str) {
-        level->backgroundMusic = gfc_sound_load_music(str);
+        level->backgroundMusic = gfc_sound_load(str,1.0,1);
         if (level->backgroundMusic) {
             gfc_line_cpy(level->musicFile, str);
             slog("working music");
-            Mix_PlayMusic(level->backgroundMusic, -1);
+            gfc_sound_play(level->backgroundMusic, -1, 100, -1);
         }
-
     }
     level->json = json;
     theLevel = level;

@@ -1,6 +1,6 @@
 {
     "level":{
-        "music":"sounds/music/piano.mp3",
+        "music":"sounds/music/piano.wav",
         "size":"2",
         "powerups":{
             "speedBoost":"3",
