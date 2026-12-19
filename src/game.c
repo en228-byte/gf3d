@@ -56,7 +56,7 @@ int main(int argc,char *argv[])
     Entity  *playerOne;
     Entity* playerTwo;
     GFC_Matrix4 mat;
-    GFC_Matrix4* view1;
+    GFC_Matrix4* view;
     GFC_Vector3D offset = { 0,-25,20 };
     slog_sync();
     //initializtion    
@@ -85,7 +85,7 @@ int main(int argc,char *argv[])
     playerOne = player_spawn(gfc_vector3d(0, -5, 10), 1);
     set_player_one(playerOne);
 
-    view1 = gf3d_vgraphics_get_view_matrix();
+    view = gf3d_vgraphics_get_view_matrix();
     slog_sync();
     // main game loop    
     while(!_done)
@@ -102,7 +102,21 @@ int main(int argc,char *argv[])
             entity_system_update();
            // gfc_vector3d_rotate_about_z(&offset, 0.05);
             //camera updaes
-            gfc_matrix4_view(*view1, gfc_vector3d_added(gfc_vector3d(playerOne->position.x, playerOne->position.y,0),gfc_vector3d(offset.x,offset.y,offset.z)), gfc_vector3d(playerOne->position.x, playerOne->position.y, 3), gfc_vector3d(0, 0, 3));
+            float targetX;
+            float targetY;
+            float distX;
+            if (coop) {
+            targetX = (playerOne->position.x + playerTwo->position.x) / 2;
+            targetY = (playerOne->position.y + playerTwo->position.y) / 2;
+            distX = playerOne->position.x - playerTwo->position.x;
+            }
+            else {
+                targetX = playerOne->position.x;
+                targetY = playerOne->position.y;
+                distX = 0;
+            }
+            gfc_matrix4_view(*view, gfc_vector3d_added(gfc_vector3d(targetX, targetY,0),gfc_vector3d(offset.x + distX,offset.y,offset.z)), gfc_vector3d(targetX,targetY, 3), gfc_vector3d(0, 0, 3));
+            //gfc_matrix4_view(*view, gfc_vector3d_added(gfc_vector3d(playerOne->position.x, playerOne->position.y,0),gfc_vector3d(offset.x,offset.y,offset.z)), gfc_vector3d(playerOne->position.x, playerOne->position.y, 3), gfc_vector3d(0, 0, 3));
         
             //3d draws
             slog_sync();
