@@ -139,15 +139,41 @@ void this_entity_think(Entity* self)
 			return;
 		}
 	}
+
+	if (self == get_player_one() || self == get_player_two()) return;
+
 	if (entity_collision(self, get_player_one())) {
 		//PlayerEntityData* data = (PlayerEntityData*)get_player_one()->data;
 		//if (!data) return;
 		//slog("1 touching %i", data->whichPlayer);
-		if (self->type == "boost") {
-			slog("BOOSTED");
+		if (self->type) {
+			if (strcmp(self->type, "furniture") == 0) {
+			}
+			else if (strcmp(self->type, "boost") == 0) {
+				slog("BOOSTED");
+			}
+			else if (strcmp(self->type, "arms") == 0) {
+
+			}
+			else if (strcmp(self->type, "totem") == 0) {
+
+			}
+			else if (strcmp(self->type, "mints") == 0) {
+
+			}
+			else if (strcmp(self->type, "glasses") == 0) {
+
+			}
+			else if (strcmp(self->type, "water") == 0) {
+
+			}
+			else if (strcmp(self->type, "slime") == 0) {
+
+			}
+			else if (strcmp(self->type, "cart") == 0) {
+
+			}
 		}
-		slog("test");
-		return;
 	}
 	if (entity_collision(self, get_player_two())) {
 		//PlayerEntityData* data = (PlayerEntityData*)get_player_two()->data;
@@ -185,8 +211,8 @@ void this_entity_draw(Entity* self)
 		gf3d_model_queue_render(self->model, self->mat, self->colorMod);
 
 		if (!self->box) return;
-		boxPosition = gfc_vector3d((self->bounds.x + self->bounds.w) / 2.0f, (self->bounds.y + self->bounds.h) / 2.0f, (self->bounds.z + self->bounds.d) / 2.0f);
-		boxScale = gfc_vector3d(self->bounds.w - self->bounds.x, self->bounds.h - self->bounds.y, self->bounds.d - self->bounds.z);
+		boxPosition = gfc_vector3d(self->bounds.x + self->bounds.w / 2.0f, self->bounds.y + self->bounds.h / 2.0f, self->bounds.z + self->bounds.d / 2.0f);
+		boxScale = gfc_vector3d(self->bounds.w, self->bounds.h, self->bounds.d);
 		boxRotation = gfc_vector3d(self->rotation.x, self->rotation.y, self->rotation.z);
 
 		gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
@@ -204,8 +230,8 @@ Uint8 entity_collision(Entity* self, Entity* other) {
 	a = self->bounds;
 	b = other->bounds;
 
-	gfc_vector3d_add(a, a, self->position);
-	gfc_vector3d_add(b, b, other->position);
+	//gfc_vector3d_add(a, a, self->position);
+	//gfc_vector3d_add(b, b, other->position);
 	if (gfc_box_overlap(a, b)) {
 		return 1;
 	}

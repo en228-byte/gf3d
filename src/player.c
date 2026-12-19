@@ -2,13 +2,13 @@
 #include "player.h"
 
 
-const float maxX = 1;
+const float maxX = 2;
 const float minX = 1;
 
-const float maxY = 1.5;
+const float maxY = 3;
 const float minY = 1.5;
 
-const float maxZ = 0.1;
+const float maxZ = 14;
 const float minZ = 7;
 
 
@@ -29,8 +29,9 @@ Entity* player_spawn(GFC_Vector3D position, int whichPlayer)
     self->free = player_free;
     self->position = position;
     self->bounds = gfc_box(self->position.x - minX, self->position.y - minY, self->position.z - minZ, maxX, maxY, maxZ);
-    self->box = gf3d_model_load("models/boundingBox.model");
+    //self->box = gf3d_model_load("models/boundingBox.model");
     self->rotation = gfc_vector3d(0, 0, 1.5);
+    self->type = "player";
     data->updradeLevel = 0;
     data->altLeftBack = gf3d_model_load("models/player/leftBack.model");
     data->altLeftBent = gf3d_model_load("models/player/leftBent.model");
@@ -186,7 +187,6 @@ int player_think(Entity *self)
             data->curModel = data->altRightBack;
         }
 
-        slog("walk count %i", data->walkCount);
     }
     else {
         data->curModel = player->model;
@@ -207,14 +207,8 @@ int player_update(Entity *self)
 
     //if (entity_move_check(self, self->velocity) != 0) {
         gfc_vector3d_add(self->position, self->position, self->velocity);
-        self->bounds = gfc_box(
-            self->position.x - minX,
-            self->position.y - minY,
-            self->position.z - minZ,
-            self->position.x + maxX,
-            self->position.y + maxY,
-            self->position.z + maxZ
-        );
+        self->bounds = gfc_box(self->position.x - minX, self->position.y - minY, self->position.z - minZ, maxX, maxY, maxZ);
+
    // }
     return 1;
 }
@@ -238,12 +232,12 @@ int player_draw(Entity *self)
         gfc_matrix4_from_vectors(self->mat, self->position, self->rotation, self->scaltion);
         gf3d_model_queue_render(data->curModel, self->mat, self->colorMod);
 
-        boxPosition = gfc_vector3d((self->bounds.x + self->bounds.w) / 2.0f, (self->bounds.y + self->bounds.h) / 2.0f, (self->bounds.z + self->bounds.d) / 2.0f);
-        boxScale = gfc_vector3d(self->bounds.w - self->bounds.x, self->bounds.h - self->bounds.y, self->bounds.d - self->bounds.z);
+        boxPosition = gfc_vector3d(self->bounds.x + self->bounds.w / 2.0f, self->bounds.y + self->bounds.h / 2.0f, self->bounds.z + self->bounds.d / 2.0f);
+        boxScale = gfc_vector3d(self->bounds.w, self->bounds.h, self->bounds.d);
         boxRotation = gfc_vector3d(self->rotation.x, self->rotation.y, self->rotation.z);
 
-        //gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
-        //gf3d_model_queue_render(self->box, mat, gfc_color8(128, 128, 128, 128));
+        gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);
+        gf3d_model_queue_render(self->box, mat, gfc_color8(128, 128, 128, 128));
         return 1;
 }
 

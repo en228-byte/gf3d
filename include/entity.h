@@ -25,7 +25,7 @@ typedef struct Entity_S
 	GFC_Vector3D	velocity;
 	Model			*box;
 	Bool			collider;
-	char			type;
+	char*			type;
 
 	int (*think)(struct Entity_S* self);
 	int (*update)(struct Entity_S* self);

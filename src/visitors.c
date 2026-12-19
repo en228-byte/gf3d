@@ -29,7 +29,7 @@ Entity* visitor_spawn(GFC_Vector3D position)
     self->position = position;
     self->scaltion = gfc_vector3d(0.8,0.8,0.8);
     self->bounds = gfc_box(self->position.x, self->position.y , self->position.z, maxX, maxY, maxZ);
-    self->bounds = gfc_box(self->position.x - maxX, self->position.y -maxY, self->position.z - maxZ, self->position.x + maxX, self->position.y + maxY, self->position.z + maxZ);
+    //self->bounds = gfc_box(self->position.x - maxX, self->position.y -maxY, self->position.z - maxZ, self->position.x + maxX, self->position.y + maxY, self->position.z + maxZ);
     //self->box = gf3d_model_load("models/boundingBox.model");
     data->state = "IDLE";
     self->data = data;
@@ -164,8 +164,8 @@ int visitor_draw(Entity* self)
     gfc_matrix4_from_vectors(self->mat, self->position, self->rotation, self->scaltion);
     gf3d_model_queue_render(self->model, self->mat, self->colorMod);
 
-    boxPosition = gfc_vector3d((self->bounds.x + self->bounds.w) / 2.0f, (self->bounds.y + self->bounds.h) / 2.0f, (self->bounds.z + self->bounds.d) / 2.0f);
-    boxScale = gfc_vector3d(self->bounds.w - self->bounds.x, self->bounds.h - self->bounds.y, self->bounds.d - self->bounds.z);
+    boxPosition = gfc_vector3d(self->bounds.x + self->bounds.w / 2.0f, self->bounds.y + self->bounds.h / 2.0f, self->bounds.z + self->bounds.d / 2.0f);
+    boxScale = gfc_vector3d(self->bounds.w, self->bounds.h, self->bounds.d);
     boxRotation = gfc_vector3d(self->rotation.x, self->rotation.y, self->rotation.z);
 
     //gfc_matrix4_from_vectors(mat, boxPosition, boxRotation, boxScale);

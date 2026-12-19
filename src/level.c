@@ -128,8 +128,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
             desk->scaltion = gfc_vector3d(3,3,3);
             desk->rotation.z = -1.57;
             desk->position = gfc_vector3d(floor->position.x + floorLength * 0.2, floor->position.y + floorLength * 0.66, 0);
-            desk->bounds = gfc_box(desk->position.x - 1.5, desk->position.y - 3, desk->position.z, desk->position.x + 1.5, desk->position.y + 3, desk->position.z + 6);
-            desk->box = gf3d_model_load("models/boundingBox.model");
+            desk->bounds = gfc_box(desk->position.x - 1.5, desk->position.y - 3, desk->position.z, 3, 6, 12);
+            //desk->box = gf3d_model_load("models/boundingBox.model");
             level->levelObjects[counter] = desk;
             counter++;
         }
@@ -149,8 +149,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
                     shelf->position.x = (floor->position.x + (floorLength * (0.2 * j)) - (floorLength * 0.5));
                     shelf->position.y = floor->position.y + (floorLength * (0.33 * k) - (floorLength * 0.5));
                     shelf->position.z = 0;
-                    shelf->bounds = gfc_box(shelf->position.x - 0.8, shelf->position.y - 2, shelf->position.z, shelf->position.x + 0.8, shelf->position.y + 2, shelf->position.z + 12);
-                    shelf->box = gf3d_model_load("models/boundingBox.model");
+                    shelf->bounds = gfc_box(shelf->position.x - 0.8, shelf->position.y - 2, shelf->position.z, 1.6, 4, 10);
+                    //shelf->box = gf3d_model_load("models/boundingBox.model");
 
                     level->levelObjects[counter] = shelf;
 
@@ -199,8 +199,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
             speedBoost->scaltion = gfc_vector3d(1,1,1);
             speedBoost->rotation = gfc_vector3d(0, 0, 0);
             speedBoost->position = objectPosition;
-            speedBoost->bounds = gfc_box(speedBoost->position.x - 0.5, speedBoost->position.y - 2, speedBoost->position.z - 0.5, speedBoost->position.x + 0.5, speedBoost->position.y + 0.5, speedBoost->position.z + 0.5);
-            speedBoost->box = gf3d_model_load("models/boundingBox.model");
+            speedBoost->bounds = gfc_box(speedBoost->position.x - 0.5, speedBoost->position.y - 2, speedBoost->position.z - 0.5, 1,2.5,1);
+            //speedBoost->box = gf3d_model_load("models/boundingBox.model");
 
             counter++;
         }
@@ -223,8 +223,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
             bionicArms->scaltion = gfc_vector3d(1,1,1);
             bionicArms->rotation = gfc_vector3d(0, 0, 0);
             bionicArms->position = objectPosition;
-            bionicArms->bounds = gfc_box(bionicArms->position.x - 0.5, bionicArms->position.y - 2, bionicArms->position.z - 0.5, bionicArms->position.x + 0.5, bionicArms->position.y + 0.5, bionicArms->position.z + 0.5);
-            bionicArms->box = gf3d_model_load("models/boundingBox.model");
+            bionicArms->bounds = gfc_box(bionicArms->position.x - 0.5, bionicArms->position.y - 2, bionicArms->position.z - 0.5, 1, 2.5, 1);
+            //bionicArms->box = gf3d_model_load("models/boundingBox.model");
 
             counter++;
         }
@@ -247,8 +247,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
             totemOfUndying->scaltion = gfc_vector3d(1,1,1);
             totemOfUndying->rotation = gfc_vector3d(0, 0, 0);
             totemOfUndying->position = objectPosition;
-            totemOfUndying->bounds = gfc_box(totemOfUndying->position.x - 0.5, totemOfUndying->position.y - 2, totemOfUndying->position.z - 0.5, totemOfUndying->position.x + 0.5, totemOfUndying->position.y + 0.5, totemOfUndying->position.z + 0.5);
-            totemOfUndying->box = gf3d_model_load("models/boundingBox.model");
+            totemOfUndying->bounds = gfc_box(totemOfUndying->position.x - 0.5, totemOfUndying->position.y - 2, totemOfUndying->position.z - 0.5, 1, 2.5, 1);
+            //totemOfUndying->box = gf3d_model_load("models/boundingBox.model");
 
             counter++;
         }
@@ -271,8 +271,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
             pocketMints->scaltion = gfc_vector3d(1,1,1);
             pocketMints->rotation = gfc_vector3d(0, 0, 0);
             pocketMints->position = objectPosition;
-            pocketMints->bounds = gfc_box(pocketMints->position.x - 0.5, pocketMints->position.y - 2, pocketMints->position.z - 0.5, pocketMints->position.x + 0.5, pocketMints->position.y + 0.5, pocketMints->position.z + 0.5);
-            pocketMints->box = gf3d_model_load("models/boundingBox.model");
+            pocketMints->bounds = gfc_box(pocketMints->position.x - 0.5, pocketMints->position.y - 2, pocketMints->position.z - 0.5, 1, 2.5, 1);
+            //pocketMints->box = gf3d_model_load("models/boundingBox.model");
 
             counter++;
         }
@@ -295,8 +295,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
             xrayGlasses->scaltion = gfc_vector3d(1,1,1);
             xrayGlasses->rotation = gfc_vector3d(0, 0, 0);
             xrayGlasses->position = objectPosition;
-            xrayGlasses->bounds = gfc_box(xrayGlasses->position.x - 0.5, xrayGlasses->position.y - 2, xrayGlasses->position.z - 0.5, xrayGlasses->position.x + 0.5, xrayGlasses->position.y + 0.5, xrayGlasses->position.z + 0.5);
-            xrayGlasses->box = gf3d_model_load("models/boundingBox.model");
+            xrayGlasses->bounds = gfc_box(xrayGlasses->position.x - 0.5, xrayGlasses->position.y - 2, xrayGlasses->position.z - 0.5, 1, 2.5, 1);
+            //xrayGlasses->box = gf3d_model_load("models/boundingBox.model");
 
             counter++;
         }
@@ -323,8 +323,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
             waterPuddle->position.x = objectPosition.x;
             waterPuddle->position.y = objectPosition.y + 5;
             waterPuddle->position.z = 1;
-            waterPuddle->bounds = gfc_box(waterPuddle->position.x - 5, waterPuddle->position.y - 5, waterPuddle->position.z - 0.05, waterPuddle->position.x +5, waterPuddle->position.y + 5, waterPuddle->position.z);
-            waterPuddle->box = gf3d_model_load("models/boundingBox.model");
+            waterPuddle->bounds = gfc_box(waterPuddle->position.x - 5, waterPuddle->position.y - 5, waterPuddle->position.z - 0.05, 1, 2.5, 1);
+            //waterPuddle->box = gf3d_model_load("models/boundingBox.model");
 
             counter++;
         }
@@ -349,8 +349,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
             slimePuddle->position.x = objectPosition.x;
             slimePuddle->position.y = objectPosition.y + 5;
             slimePuddle->position.z = 1;
-            slimePuddle->bounds = gfc_box(slimePuddle->position.x - 5, slimePuddle->position.y - 5, slimePuddle->position.z - 0.05, slimePuddle->position.x + 5, slimePuddle->position.y + 5, slimePuddle->position.z);
-            slimePuddle->box = gf3d_model_load("models/boundingBox.model");
+            slimePuddle->bounds = gfc_box(slimePuddle->position.x - 5, slimePuddle->position.y - 5, slimePuddle->position.z - 0.05, 10,10,0.1);
+            //slimePuddle->box = gf3d_model_load("models/boundingBox.model");
 
             counter++;
         }
@@ -375,8 +375,8 @@ Level* level_load(const char* filename, currentLoop* curLoop) {
             cleaningCart->position.x = objectPosition.x;
             cleaningCart->position.y = objectPosition.y + 5;
             cleaningCart->position.z = 1;
-            cleaningCart->bounds = gfc_box(cleaningCart->position.x - 5, cleaningCart->position.y - 5, cleaningCart->position.z - 0.05, cleaningCart->position.x + 5, cleaningCart->position.y + 5, cleaningCart->position.z);
-            cleaningCart->box = gf3d_model_load("models/boundingBox.model");
+            cleaningCart->bounds = gfc_box(cleaningCart->position.x - 5, cleaningCart->position.y - 5, cleaningCart->position.z - 0.05, 10, 10, 0.1);
+            //cleaningCart->box = gf3d_model_load("models/boundingBox.model");
 
             counter++;
         }
